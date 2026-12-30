@@ -22,4 +22,8 @@ Puis ouvrir http://localhost:8000. Un double-clic sur `index.html` marche aussi,
 
 - Remplacer les photos et le logo par les originaux en haute qualité
 - Faire vérifier les légendes de la galerie
-- Ajouter un formulaire de devis
+- Formulaire de devis : renseigner `FORM_URL` dans `app.js` (webhook n8n, Formspree...). Tant qu'elle est vide, le site prépare un e-mail que le visiteur envoie lui-même.
+
+## Plan
+
+`img/plan-clair.jpg` et `img/plan-sombre.jpg` sont dessinés à partir des données OpenStreetMap (licence ODbL). Garder la mention « © OpenStreetMap » sur la page.

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Sols SoluXions SA</title>
-<meta name="claude:search" content="Site vitrine d'une entreprise de revêtements de sol en résine : intro animée, bonhomme en traits qui réalise le sol étape par étape au défilement, finitions en couches empilées, galerie de chantiers en spirale 3D et contact. Orange, noir, blanc et gris béton, bouton clair/sombre, effets GSAP au scroll.">
+<meta name="claude:search" content="Site vitrine d'une entreprise de revêtements de sol en résine : intro animée, bonhomme en traits qui réalise le sol étape par étape au défilement, finitions en couches empilées, galerie de chantiers en spirale 3D, formulaire de devis et plan stylisé. Orange, noir, blanc et gris béton, bouton clair/sombre, effets GSAP au scroll.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
 <style>
@@ -8,7 +8,7 @@
 :root[data-mode=dark]{color-scheme:dark;--g:#1f1f1f;--bg:#111;--ink:#fff;--ln:#fff;--sk:#111}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:#000;color:#000;font:500 17px/1.45 Inter,Helvetica,sans-serif;font-variation-settings:'opsz' 32;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:#000;color:#000;font:500 17px/1.45 Inter,Helvetica,sans-serif;font-variation-settings:'opsz' 32;-webkit-font-smoothing:antialiased;overflow-x:clip}form{scroll-margin-top:96px}
 h1,h2,h3,.big{font-family:Inter,Helvetica,sans-serif;font-weight:600;line-height:.95;letter-spacing:-.047em;text-wrap:balance}
 h2{font-size:clamp(44px,8.6vw,144px)}h3{font-size:clamp(26px,2.7vw,42px);letter-spacing:-.03em;line-height:1.05}
 p{max-width:58ch}a{color:inherit}img{display:block;max-width:100%}
@@ -44,7 +44,7 @@ nav .btn{white-space:nowrap;padding:0 22px;min-height:46px}
 [data-mode=dark] #mode{background:#fff;color:#000;border-color:#000}[data-mode=dark] #mode .su{opacity:1;transform:none}[data-mode=dark] #mode .mo{opacity:0;transform:rotate(90deg) scale(.4)}
 </style>
 <button id="mode" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.8 8.8 0 0 1 9.500 3.500a8.800 8.800 0 1 0 11 11Z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg></button>
-<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img class="bl" src="img/logo-blanc.png" alt=""><img class="n" src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="btn" href="#contact">Demander un devis</a></nav>
+<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img class="bl" src="img/logo-blanc.png" alt=""><img class="n" src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="t" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a></nav>
 
 <style>
 #haut{height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#000}
@@ -57,7 +57,7 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 @media(max-width:700px){#haut canvas,#haut>img{object-position:62% 50%}#haut::after{background:linear-gradient(0deg,#000d 20%,#0000 80%)}}
 </style>
 <section id="haut" data-nav="dk"><img src="img/hero.jpg" alt="Résine orange brillante coulée sur une surface noire"><canvas aria-hidden="true"></canvas>
-<div><h1><span><i>Des sols</i></span><span><i>en résine</i></span></h1><div class="r"><p>Étude, préparation du support et application du revêtement. À Cornaux, dans le canton de Neuchâtel.</p><a class="btn" href="#contact">Demander un devis</a></div></div></section>
+<div><h1><span><i>Des sols</i></span><span><i>en résine</i></span></h1><div class="r"><p>Étude, préparation du support et application du revêtement. À Cornaux, dans le canton de Neuchâtel.</p><a class="btn" href="#devis">Demander un devis</a></div></div></section>
 
 <style>
 .scene{height:270vh}.scene .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -120,18 +120,62 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}
 <div class="in"><h2>De l’idée au sol fini</h2><div class="st"><article><svg data-pose="talk"></svg><h3>On discute</h3><p>Vous nous présentez votre besoin et le lieu.</p></article><article><svg data-pose="think"></svg><h3>On analyse</h3><p>Nous étudions la demande et préparons le devis.</p></article><article><svg data-pose="show"></svg><h3>On présente</h3><p>Vous validez le système, les couleurs et la finition.</p></article><article><svg data-pose="work"></svg><h3>On construit</h3><p>Préparation, application et suivi du chantier.</p></article></div></div></section>
 
 <style>
-#contact{--ln:#000;--sk:#fff;background:var(--o);overflow:hidden}#contact .g{display:grid;grid-template-columns:1.5fr 1fr;gap:40px 5vw;align-items:end}
-#contact .tel{display:block;font:600 clamp(38px,6.4vw,112px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em;text-decoration:none;margin-top:34px;white-space:nowrap}
-#contact .m{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px;font-size:20px;font-weight:700}#contact .btn{background:#000;color:#fff}
-#contact svg.j{width:100%;max-width:380px;justify-self:center;overflow:visible}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 4vw;margin-top:clamp(40px,6vw,90px);border-top:2px solid #000;padding-top:24px}dt{font-weight:800}dd{margin:0}
+#contact{--ln:#000;--sk:#fff;background:var(--o)}#contact .g{display:grid;grid-template-columns:1fr 1.15fr;gap:50px 6vw;align-items:start}
+#contact .g>div{position:sticky;top:110px}#contact .tel{display:block;font:600 clamp(36px,4.4vw,76px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em;text-decoration:none;margin-top:34px;white-space:nowrap}
+#contact .m{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;font-size:19px;font-weight:600}#contact .m .btn{background:#000;color:#fff}
+#contact svg.j{width:100%;max-width:300px;margin-top:40px;overflow:visible;display:block}
+form{--ln:var(--ink);--sk:var(--bg);background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+form>*{grid-column:1/-1}form .h{grid-column:auto}
+form label,legend{font-weight:600;font-size:16px;padding:0}fieldset{border:0;padding:0;margin:0}
+form input:not([type=radio]),select,textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 20px Inter,Helvetica,sans-serif}
+form :is(input,select,textarea):focus{outline:0;border-color:var(--o);box-shadow:0 2px 0 var(--o)}textarea{resize:vertical;min-height:110px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}.pick span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-size:16px}
+.pick input:checked+span{background:var(--o);border-color:var(--o);color:#000}.pick input:focus-visible+span{outline:3px solid var(--o);outline-offset:3px}
+form .er{color:#c22;font-size:15px;font-weight:600;margin-top:6px}[data-mode=dark] form .er{color:#ff8a7a}form .er:empty{display:none}form [aria-invalid=true]{border-color:#c22}
+.hp{position:absolute;left:-9999px}
+#bar{position:relative;height:100px}#bar i{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:9px;background:var(--g);overflow:hidden}#bar b{position:absolute;inset:0;background:var(--o);transform-origin:0 0;transform:scaleX(0)}
+#bar svg{position:absolute;left:0;bottom:10px;height:88px;width:86px;overflow:visible}
+form .go{min-height:60px;font-size:18px;justify-content:center;width:100%}
+#out{border-radius:16px;background:var(--g);padding:20px}#out[hidden]{display:none}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.45 Inter,Helvetica,sans-serif;margin:12px 0}
+@media(max-width:960px){#contact .g>div{position:static}#contact .g{grid-template-columns:minmax(0,1fr)}#contact svg.j{display:none}}@media(max-width:560px){form .h{grid-column:1/-1}}
+</style>
+<section id="contact" data-nav="lt" data-o="1"><div class="in"><div class="g"><div><h2>Parlons de votre sol</h2><a class="tel" href="tel:+41798566000">+41 79 856 60 00</a><div class="m"><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a><button class="btn" id="copy">Copier l’adresse</button></div><svg class="j" data-pose="jump"></svg></div>
+<form id="devis" novalidate>
+<h3>Demander un devis</h3>
+<fieldset><legend>Quel type de lieu ?</legend><div class="pick" id="p-lieu"></div></fieldset>
+<fieldset><legend>Quelle finition vous plaît ?</legend><div class="pick" id="p-fini"></div></fieldset>
+<div class="h"><label for="f-surf">Surface en m² (environ)</label><input id="f-surf" name="Surface" inputmode="numeric" autocomplete="off"></div>
+<div class="h"><label for="f-ville">Lieu du chantier</label><input id="f-ville" name="Lieu du chantier" autocomplete="address-level2"></div>
+<div class="h"><label for="f-nom">Nom</label><input id="f-nom" name="Nom" autocomplete="name" required aria-describedby="e-nom"><p class="er" id="e-nom"></p></div>
+<div class="h"><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
+<div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
+<div><label for="f-msg">Votre projet</label><textarea id="f-msg" name="Message" required aria-describedby="e-msg"></textarea><p class="er" id="e-msg"></p></div>
+<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div id="bar" aria-hidden="true"><i><b></b></i><svg></svg></div>
+<button class="btn go">Envoyer la demande</button>
+<div id="out" role="status" hidden></div>
+</form></div></div></section>
+
+<style>
+#plan{height:210vh;background:#e0e0e0}[data-mode=dark] #plan{background:#202020}#plan .pin{--cy:50%;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 20%}
+#mp{position:absolute;left:50%;top:var(--cy);width:max(120vw,150vh);aspect-ratio:4/3;translate:-50% -50%;will-change:transform}
+#mp img{position:absolute;inset:0;width:100%;height:100%}#mp .s,[data-mode=dark] #mp .c{display:none}[data-mode=dark] #mp .s{display:block}
+#mp span{position:absolute;translate:-50% -50%;white-space:nowrap;font-weight:600;font-size:15px;letter-spacing:-.01em;padding:3px 11px;border-radius:99px;background:var(--ink);color:var(--bg)}
+#ici{position:absolute;left:50%;top:var(--cy);width:0;height:0;z-index:2}#ici svg{position:absolute;width:170px;height:173px;left:-74px;bottom:-14px;overflow:visible}#ici::before{content:"";position:absolute;width:120px;height:44px;left:-60px;top:-22px;border-radius:50%;background:var(--o);border:3px solid #000}
+#adr{position:absolute;z-index:3;left:var(--pad);bottom:28px;width:min(400px,calc(100% - 2*var(--pad)));background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:26px;padding:26px}
+#adr h3{font-size:clamp(30px,2.8vw,42px)}#adr p{margin-top:12px}#adr .btn{margin-top:18px}
+#plan small{position:absolute;z-index:3;right:calc(var(--pad) + 70px);bottom:30px;font-size:13px;padding:3px 9px;border-radius:9px;background:var(--bg);color:var(--ink)}
+.reduced #plan{height:100vh}@media(max-width:820px){#plan .pin{--cy:33%}#adr{bottom:92px;padding:20px}#plan small{bottom:36px}#mp span{font-size:13px}}
+</style>
+<section id="plan" aria-label="Où nous trouver"><div class="pin"><div id="mp"><img class="c" src="img/plan-clair.jpg" alt="Plan de Cornaux avec l’adresse au centre"><img class="s" src="img/plan-sombre.jpg" alt=""><span style="left:42.800%;top:58.200%">Gare de Cornaux</span><span style="left:27%;top:62%">Village de Cornaux</span><span style="left:80%;top:38%">Zone industrielle</span></div>
+<div id="ici"><svg data-pose="talk"></svg></div>
+<div id="adr"><h3>Chemin des Nageux 13</h3><p>2087 Cornaux, Suisse<br>La gare est à moins de 200 m à vol d’oiseau.</p><p>Lundi à vendredi : 7 h à 12 h, 13 h à 18&nbsp;h&nbsp;30<br>Samedi : 8 h à 12 h</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chemin+des+Nageux+13%2C+2087+Cornaux" target="_blank" rel="noopener">Voir l’itinéraire</a></div>
+<small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small></div></section>
+<style>
 footer{background:#000;color:#fff;padding:60px var(--pad) 96px;overflow:hidden}footer .rf{position:relative;font-size:min(20vw,400px);text-align:center;white-space:nowrap;line-height:.86}
 footer .rf span{display:block}footer .rf .d{transform:scaleY(-1);color:var(--o);-webkit-mask:linear-gradient(0deg,#000a,#0000 85%);mask:linear-gradient(0deg,#000a,#0000 85%);margin-top:-.06em}
 footer .f{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:26px}footer a{padding:10px 0}
-@media(max-width:820px){#contact .g,dl{grid-template-columns:minmax(0,1fr)}#contact svg.j{max-width:220px;justify-self:start}}
 </style>
-<section id="contact" data-nav="lt" data-o="1"><div class="in"><div class="g"><div><h2>Parlons de votre sol</h2><a class="tel" href="tel:+41798566000">+41 79 856 60 00</a><div class="m"><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a><button class="btn" id="copy">Copier l’adresse e-mail</button></div></div><svg class="j" data-pose="jump"></svg></div>
-<dl><div><dt>Atelier</dt><dd>Chemin des Nageux 13<br>2087 Cornaux, Suisse</dd></div><div><dt>Horaires</dt><dd>Lundi à vendredi : 7 h à 12 h, 13 h à 18 h 30<br>Samedi : 8 h à 12 h</dd></div><div><dt>Direction</dt><dd>Nicolas Brunner</dd></div></dl></div></section>
 <footer data-nav="dk"><div class="rf big" aria-hidden="true"><span>SoluXions</span><span class="d">SoluXions</span></div><div class="f"><span style="margin-right:auto;padding:10px 0">Sols SoluXions SA, revêtements en résine</span><a href="https://www.instagram.com/sols_soluxions_sa/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61556714840909">Facebook</a><a href="https://www.linkedin.com/company/sols-soluxions-sa/">LinkedIn</a></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

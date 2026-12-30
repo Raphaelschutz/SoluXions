@@ -143,6 +143,33 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{const o=poses.find(o=>o.s
 
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('info@sols-soluxions-sa.ch');b.textContent='Adresse copiée'}catch{b.textContent='Copie bloquée, sélectionnez l’adresse'}};
 
+/* ---------- Formulaire de devis ----------
+   Mettre ici l'adresse qui reçoit les demandes (webhook n8n, Formspree...).
+   Vide : le site prépare un e-mail que le visiteur envoie lui-même. */
+const FORM_URL='';
+const MAIL='info@sols-soluxions-sa.ch',form=$('#devis'),out=$('#out');
+const pick=(id,name,a)=>$(id).innerHTML=a.map((v,i)=>`<label><input type="radio" id="${id.slice(1)}-${i}" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
+pick('#p-lieu','Type de lieu',['Industrie','Garage','Parking','Agroalimentaire','École','Commerce','Pharmaceutique','Résidence privée']);
+pick('#p-fini','Finition',[...LAY.map(l=>l[0]),'À conseiller']);
+const bar=$('#bar'),roller=new Man($('svg',bar),'roll'),bp={v:0};
+const KEYS=['Type de lieu','Finition','Surface','Lieu du chantier','Nom','email','Message'],fd=()=>new FormData(form),done=()=>KEYS.filter(k=>(fd().get(k)||'').trim()).length/KEYS.length;
+const bdraw=joy=>{const W=bar.clientWidth,k=88/306,x=mix(-6,W-86,bp.v);roller.walk(-x/k,joy===true||bp.v>.99);$('svg',bar).style.transform=`translateX(${x}px) scaleX(-1)`;$('b',bar).style.transform=`scaleX(${bp.v?clamp((x+46*k)/W+(bp.v>.99?.4:0)):0})`};
+const bgo=()=>{const v=done();calm?(bp.v=v,bdraw()):gsap.to(bp,{v,duration:.9,ease:'power2.inOut',overwrite:true,onUpdate:bdraw})};
+const store={get:()=>{try{return JSON.parse(sessionStorage.getItem('sols-devis'))||{}}catch{return{}}},set:v=>{try{v?sessionStorage.setItem('sols-devis',JSON.stringify(v)):sessionStorage.removeItem('sols-devis')}catch{}}};
+const old=store.get();for(const f of form.elements)if(f.name&&old[f.name])f.type==='radio'?f.checked=f.value===old[f.name]:f.value=old[f.name];
+form.addEventListener('input',e=>{store.set(Object.fromEntries(fd()));bgo();if(e.target.getAttribute('aria-invalid'))check(e.target)});bdraw();bgo();
+const ERR={'f-nom':'Indiquez votre nom.','f-mail':'Indiquez une adresse e-mail valide, par exemple nom@exemple.ch.','f-msg':'Décrivez votre projet en quelques mots.'};
+const check=f=>{const ok=f.checkValidity()&&(!f.required||f.value.trim()!=='');ok?f.removeAttribute('aria-invalid'):f.setAttribute('aria-invalid','true');const e=$('#e-'+f.id.slice(2));if(e)e.textContent=ok?'':ERR[f.id];return ok};
+form.onsubmit=async e=>{e.preventDefault();const bad=$$('[required]',form).filter(f=>!check(f));if(bad.length)return bad[0].focus();
+ const d=fd(),go=$('.go',form);if(d.get('_gotcha'))return;d.delete('_gotcha');
+ const txt=[...d].filter(([,v])=>v.trim()).map(([k,v])=>(k==='email'?'E-mail':k)+' : '+v.trim()).join('\n');
+ const say=(t,copy)=>{out.hidden=false;out.replaceChildren(Object.assign(document.createElement('p'),{textContent:t}));if(copy){const b=Object.assign(document.createElement('button'),{type:'button',className:'btn',textContent:'Copier le message'});b.onclick=async()=>{try{await navigator.clipboard.writeText(txt);b.textContent='Message copié'}catch{b.textContent='Sélectionnez le texte pour le copier'}};out.append(Object.assign(document.createElement('pre'),{textContent:txt}),b)}};
+ if(!FORM_URL){say(`Votre message est prêt. Il doit s’ouvrir dans votre messagerie : il reste à l’envoyer. Sinon, copiez-le et envoyez-le à ${MAIL}.`,1);location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis, '+d.get('Nom'))}&body=${encodeURIComponent(txt)}`;return}
+ go.disabled=true;go.textContent='Envoi en cours';
+ try{const q=await fetch(FORM_URL,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!q.ok)throw 0;form.reset();store.set();say('Votre demande est envoyée. Nous vous répondrons par e-mail ou par téléphone.');bp.v=1;bdraw(true)}
+ catch{say(`La demande n’est pas partie. Réessayez, ou envoyez ce message à ${MAIL}.`,1)}
+ go.disabled=false;go.textContent='Envoyer la demande'};
+
 /* ---------- Résine vivante (WebGL) ---------- */
 const liquid=async()=>{const c=$('#haut canvas'),g=c.getContext('webgl',{alpha:true,antialias:false});if(!g)return;const im=await createImageBitmap(await(await fetch('img/hero.jpg')).blob());
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},pr=g.createProgram();
@@ -176,6 +203,7 @@ else{
  lays.forEach((l,i)=>i<lays.length-1&&gsap.to(l,{scale:.9+i*.012,ease:'none',scrollTrigger:{trigger:lays[i+1],start:'top bottom',end:'top 15%',scrub:true}}));
  $$('.ph img,.sal img').forEach(m=>gsap.fromTo(m,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
  gsap.utils.toArray('#secteurs li').forEach((l,i)=>gsap.fromTo(l,{fontWeight:200,opacity:.35},{fontWeight:600,opacity:1,ease:'none',scrollTrigger:{trigger:l,start:'top 92%',end:'top 48%',scrub:true}}));
+ gsap.fromTo('#mp',{rotationX:62,rotationZ:-24,scale:1.5},{rotationX:0,rotationZ:0,scale:1.25,ease:'none',scrollTrigger:{trigger:'#plan',start:'top bottom',end:'bottom bottom',scrub:.6}});
  gsap.fromTo('.rf .d',{yPercent:-40},{yPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
  gsap.ticker.add(t=>poses.forEach(o=>o.on&&o.m.pose(o.p,t*3)));
  // intro
@@ -183,7 +211,7 @@ else{
  const end=()=>{if(over)return;over=true;tl.kill();body.style.overflow='';gsap.to(intro,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:()=>intro.remove()});gsap.from('h1 i',{yPercent:110,duration:1.1,stagger:.12,delay:.45,ease:'power4.out'})};
  const tl=gsap.timeline({onComplete:end});if(location.hash||scrollY>50)intro.remove(),over=true,tl.kill();else{body.style.overflow='hidden';tl.to(q,{p:1,duration:4.2,ease:'none',onUpdate:()=>sc0.draw(q.p)}).to('#intro img',{opacity:1,duration:.35},3.9).fromTo('#intro img',{scale:.8},{scale:1,duration:.8,ease:'back.out(2)'},3.9).to({},{duration:.35});$('#skip').onclick=end;setTimeout(end,9000)}
 }
-let rw=innerWidth,rt;const redo=()=>{scenes.forEach(s=>s.n.isConnected&&s.size());paintAll();gsize()};
+let rw=innerWidth,rt;const redo=()=>{scenes.forEach(s=>s.n.isConnected&&s.size());paintAll();gsize();bdraw()};
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;redo()},150)});
 document.fonts?.ready.then(()=>{scenes.forEach(s=>s.n.isConnected&&s.size());gsize();window.ScrollTrigger?.refresh()});
 }
