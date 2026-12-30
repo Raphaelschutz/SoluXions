@@ -15,7 +15,7 @@ Puis ouvrir http://localhost:8000. Un double-clic sur `index.html` marche aussi,
 ## Fichiers
 
 - `index.html` : textes, structure et styles
-- `app.js` : bonhomme, scènes au scroll (GSAP ScrollTrigger), galerie 3D, mode clair/sombre
+- `app.js` : bonhomme, scènes au scroll (GSAP ScrollTrigger), galerie 3D
 - `img/` : logo, photos de chantier et images d'ambiance
 
 ## À faire avant la mise en ligne
@@ -26,4 +26,4 @@ Puis ouvrir http://localhost:8000. Un double-clic sur `index.html` marche aussi,
 
 ## Plan
 
-`img/plan-clair.jpg` et `img/plan-sombre.jpg` sont dessinés à partir des données OpenStreetMap (licence ODbL). Garder la mention « © OpenStreetMap » sur la page.
+`img/plan-clair.jpg` est dessiné à partir des données OpenStreetMap (licence ODbL). Garder la mention « © OpenStreetMap » sur la page.
