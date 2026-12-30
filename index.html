@@ -24,19 +24,19 @@ section{position:relative}.in{padding:clamp(70px,11vw,170px) var(--pad)}
 #intro #skip{color:var(--ink);border-color:var(--ink)}#skip{position:absolute;right:var(--pad);top:22px;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid #000;background:none;font:600 15px Inter,Helvetica,sans-serif;color:#000;cursor:pointer;z-index:3}
 .reduced #intro{display:none}
 .stage{position:absolute;inset:0;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro img{filter:brightness(0)}.word{position:absolute;left:0;right:0;top:max(19%,152px);text-align:center;white-space:nowrap;font-size:var(--fs,16vw)}
+#intro img{filter:brightness(0)}.word{position:absolute;left:0;right:0;top:max(20%,168px);text-align:center;white-space:nowrap;font-size:var(--fs,16vw)}
 .word.b{clip-path:inset(-10% 100% -10% 0)}
 .man{position:absolute;left:0;bottom:0;overflow:visible;will-change:transform}
 </style>
 <div id="intro"><div class="stage" data-word="SoluXions" data-tool="pour" data-wall="#d9dcdb" data-ghost="#c3c7c6" data-ink="#ff6b00" data-from="rough" data-to="orange"></div><img src="img/logo.png" alt=""><button id="skip">Passer l’intro</button></div>
 
 <style>
-nav{position:fixed;z-index:40;left:0;right:0;top:0;padding:16px var(--pad);display:flex;gap:26px;align-items:center;color:#fff;transition:color .3s,transform .45s}.hid nav:not(:focus-within){transform:translateY(-110%)}.on-o nav .n{filter:brightness(0)}
-nav .lg{position:relative;width:190px;aspect-ratio:900/172;margin-right:auto}nav .lg img{position:absolute;inset:0;width:100%;transition:opacity .3s}
-nav a{text-decoration:none;font-weight:700;font-size:16px;padding:10px 0}nav .lg{padding:0}
-.lt nav{color:#000}nav .n{opacity:0}.lt nav .n{opacity:1}.lt nav .bl{opacity:0}
-nav .btn{white-space:nowrap;padding:0 20px;min-height:46px;color:#000}.on-o nav .btn{background:#000;color:#fff}
-@media(max-width:820px){nav .t{display:none}nav .lg{width:140px}}
+nav{position:fixed;z-index:48;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:28px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:7px 7px 7px 24px;border-radius:99px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+nav .lg{position:relative;flex:none;width:176px;aspect-ratio:900/172;margin-right:14px}nav .lg img{position:absolute;inset:0;width:100%}
+nav a{text-decoration:none;font-weight:600;font-size:16px}nav a.t{padding:12px 0}nav a.t:hover{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:6px}
+nav .bl,[data-mode=dark] nav .n{display:none}[data-mode=dark] nav .bl{display:block}
+nav .btn{white-space:nowrap;padding:0 22px;min-height:46px}
+@media(max-width:820px){nav{padding-left:18px;gap:6px}nav .t{display:none}nav .lg{width:138px;margin-right:10px}nav .btn{padding:0 16px;font-size:15px;min-height:44px}}
 </style>
 <style>
 #mode{position:fixed;z-index:45;right:var(--pad);bottom:22px;width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -61,7 +61,7 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 
 <style>
 .scene{height:270vh}.scene .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.scene[data-nav=auto] .cap{color:var(--ink)}.scene .cap{position:absolute;z-index:4;left:var(--pad);top:92px;font-size:clamp(17px,1.5vw,21px);font-weight:650;max-width:min(70ch,calc(100% - 2*var(--pad)))}
+.scene[data-nav=auto] .cap{color:var(--ink)}.scene .cap{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:var(--ct,120px);transform:translateY(-100%);margin:0 auto;max-width:70ch;text-align:center;text-wrap:balance;font-size:clamp(18px,1.9vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
 .reduced .scene{height:100vh}
 </style>
 <section class="scene" data-nav="auto"><div class="pin"><div class="stage" data-word="Préparer" data-tool="grind" data-wall="#ffffff" data-ghost="#e8eaea" data-ink="#ff6b00" data-from="rough" data-to="clean"></div><p class="cap">D’abord le support : on décape le béton pour que la résine accroche.</p></div></section>
@@ -83,7 +83,7 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 
 <style>
 #revetements{background:var(--o)}#revetements .in{padding-bottom:18vh}#revetements h2{margin-bottom:26px}
-.lay{position:sticky;top:calc(9vh + var(--i)*12px);margin-top:9vh;height:76vh;min-height:470px;border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
+.lay{position:sticky;top:calc(94px + var(--i)*10px);margin-top:9vh;height:76vh;min-height:470px;border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
 .lay canvas{position:absolute;inset:0;width:100%;height:100%}
 .lay .tx{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(560px,calc(100% - 24px));background:#000;border-radius:16px;padding:clamp(20px,2.4vw,34px)}
 .lay h3{font-size:clamp(34px,4.6vw,72px)}.lay p{margin-top:14px}.lay b{display:block;margin-top:14px;color:var(--o)}
@@ -112,12 +112,11 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}
 #secteurs{background:var(--bg);color:var(--ink)}#secteurs ul{list-style:none;padding:0;margin-top:clamp(30px,5vw,70px)}
 #secteurs li{font:600 clamp(38px,8.4vw,150px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em}
 #secteurs .sal{height:88vh;overflow:hidden;position:relative}#secteurs .sal img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
-#secteurs small{display:block;padding:12px var(--pad) 0;font-size:14px;opacity:.75}
 .st{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 3vw;margin-top:clamp(40px,5vw,80px)}.st svg{width:100%;max-width:230px;height:auto;display:block;overflow:visible;margin-bottom:12px}.st h3{border-top:2px solid var(--ink);padding-top:18px}.st p{margin-top:10px}
 @media(max-width:900px){.st{grid-template-columns:1fr 1fr}.st svg{max-width:150px}}@media(max-width:460px){.st{grid-template-columns:1fr}}
 </style>
 <section id="secteurs" data-nav="auto"><div class="in"><h2 style="font-size:clamp(28px,3vw,48px);letter-spacing:-.03em">Là où nos sols travaillent</h2><ul><li>Espaces industriels</li><li>Garages</li><li>Parkings intérieurs</li><li>Agroalimentaire</li><li>Écoles</li><li>Commerces</li><li>Pharmaceutique</li><li>Résidences privées</li></ul></div>
-<div class="sal"><img src="img/salle.jpg" alt="Grande halle en béton avec un sol en résine orange brillant"></div><small>Image d’ambiance générée par IA, ce n’est pas un chantier réalisé.</small>
+<div class="sal"><img src="img/salle.jpg" alt="Grande halle en béton avec un sol en résine orange brillant"></div>
 <div class="in"><h2>De l’idée au sol fini</h2><div class="st"><article><svg data-pose="talk"></svg><h3>On discute</h3><p>Vous nous présentez votre besoin et le lieu.</p></article><article><svg data-pose="think"></svg><h3>On analyse</h3><p>Nous étudions la demande et préparons le devis.</p></article><article><svg data-pose="show"></svg><h3>On présente</h3><p>Vous validez le système, les couleurs et la finition.</p></article><article><svg data-pose="work"></svg><h3>On construit</h3><p>Préparation, application et suivi du chantier.</p></article></div></div></section>
 
 <style>

@@ -23,5 +23,3 @@ Puis ouvrir http://localhost:8000. Un double-clic sur `index.html` marche aussi,
 - Remplacer les photos et le logo par les originaux en haute qualité
 - Faire vérifier les légendes de la galerie
 - Ajouter un formulaire de devis
-
-`img/hero.jpg` et `img/salle.jpg` sont des images générées par IA (Higgsfield).

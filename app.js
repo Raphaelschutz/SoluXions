@@ -75,6 +75,7 @@ class Scene{
  size(){const r=Math.min(devicePixelRatio||1,1.5);this.W=this.n.clientWidth;this.H=this.n.clientHeight;this.c.width=this.W*r;this.c.height=this.H*r;this.r=r;
   this.wa.style.setProperty('--fs','100px');const tw=(()=>{const q=document.createRange();q.selectNodeContents(this.wa);return q.getBoundingClientRect().width})()||600;
   const fs=Math.min(this.W*.92/tw*100,this.H*.5);for(const w of[this.wa,this.wb])w.style.setProperty('--fs',fs+'px');
+  this.n.parentNode.style.setProperty('--ct',Math.max(this.wa.offsetTop+fs*(this.o.word==='Préparer'?-.05:.03),this.W<760?150:128)+'px');
   this.mh=Math.min(this.H*.5,this.W*.72,460);this.s=this.mh/306;this.man.svg.style.width=300*this.s+'px';this.man.svg.style.height=this.mh+'px';this.draw(this.p)}
  draw(p){this.p=p;const{W,H,x,d,s}=this,back=d.tool!=='grind',mw=300*s;
   const a=clamp(p/.72),rise=ease(clamp((p-.8)/.2)),X=mix(-mw*1.05,W-mw*.86,a);
@@ -157,16 +158,15 @@ const liquid=async()=>{const c=$('#haut canvas'),g=c.getContext('webgl',{alpha:t
  gsap.ticker.add(t=>{const s=scrollY/innerHeight;if(s>1.05)return;mx+=(tx-mx)*.06;my+=(ty-my)*.06;g.uniform1f(uT,t);g.uniform1f(uA,c.width/c.height);g.uniform1f(uS,s);g.uniform1f(uF,innerWidth<700?.58:.5);g.uniform2f(uM,mx,my);g.drawArrays(g.TRIANGLES,0,3)})};
 
 /* ---------- Mode clair / sombre ---------- */
-let cur=null;const navc=()=>{const R=document.documentElement;if(!cur)return;const v=cur.dataset.nav;R.classList.toggle('lt',v==='lt'||v==='auto'&&!dark());R.classList.toggle('on-o',!!cur.dataset.o)};
 const mb=$('#mode'),mlab=()=>{const d=dark();mb.setAttribute('aria-pressed',d);mb.title=d?'Mode clair':'Mode sombre'};
-mb.onclick=()=>{const flip=()=>{if(dark())delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode='dark';try{localStorage.setItem('sols-mode',dark()?'dark':'normal')}catch{}scenes.forEach(s=>s.n.isConnected&&s.theme());navc();mlab()};
+mb.onclick=()=>{const flip=()=>{if(dark())delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode='dark';try{localStorage.setItem('sols-mode',dark()?'dark':'normal')}catch{}scenes.forEach(s=>s.n.isConnected&&s.theme());mlab()};
  if(calm||!document.startViewTransition)return flip();
  const b=mb.getBoundingClientRect(),X=b.x+b.width/2,Y=b.y+b.height/2,r=Math.hypot(Math.max(X,innerWidth-X),Math.max(Y,innerHeight-Y));
  const t=document.startViewTransition(flip);t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${X}px ${Y}px)`,`circle(${r}px at ${X}px ${Y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})};
 mlab();
 
 /* ---------- Défilement ---------- */
-if(calm){scenes.slice(1).forEach(s=>s.draw(.5));$$('[data-nav]').forEach(n=>new IntersectionObserver(e=>{if(e[0].isIntersecting){cur=n;navc()}},{rootMargin:'-40px 0px -92% 0px'}).observe(n))}
+if(calm){scenes.slice(1).forEach(s=>s.draw(.5));}
 else{
  gsap.registerPlugin(ScrollTrigger);liquid().catch(()=>{});
  const root=document.documentElement;
@@ -177,8 +177,6 @@ else{
  $$('.ph img,.sal img').forEach(m=>gsap.fromTo(m,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
  gsap.utils.toArray('#secteurs li').forEach((l,i)=>gsap.fromTo(l,{fontWeight:200,opacity:.35},{fontWeight:600,opacity:1,ease:'none',scrollTrigger:{trigger:l,start:'top 92%',end:'top 48%',scrub:true}}));
  gsap.fromTo('.rf .d',{yPercent:-40},{yPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
- $$('[data-nav]').forEach(n=>ScrollTrigger.create({trigger:n,start:'top 40px',end:'bottom 40px',onToggle:t=>{if(t.isActive){cur=n;navc()}}}));
- let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)<6)return;root.classList.toggle('hid',y>ly&&y>140);ly=y},{passive:true});
  gsap.ticker.add(t=>poses.forEach(o=>o.on&&o.m.pose(o.p,t*3)));
  // intro
  const q={p:0},body=document.body;let over=false;
