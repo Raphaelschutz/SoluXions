@@ -12,7 +12,7 @@ body{background:#000;color:#000;font:500 17px/1.45 Inter,Helvetica,sans-serif;fo
 h1,h2,h3,.big{font-family:Inter,Helvetica,sans-serif;font-weight:600;line-height:.95;letter-spacing:-.047em;text-wrap:balance}
 h2{font-size:clamp(44px,8.6vw,144px)}h3{font-size:clamp(26px,2.7vw,42px);letter-spacing:-.03em;line-height:1.05}
 p{max-width:58ch}a{color:inherit}img{display:block;max-width:100%}
-section{position:relative}.in{padding:clamp(70px,11vw,170px) var(--pad)}
+section{position:relative}.in{padding:clamp(56px,7vw,110px) var(--pad)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--o);color:#000;font:600 16px Inter,Helvetica,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{background:#ffa05c}:focus-visible{outline:3px solid var(--o);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,7 +24,7 @@ section{position:relative}.in{padding:clamp(70px,11vw,170px) var(--pad)}
 #intro #skip{color:var(--ink);border-color:var(--ink)}#skip{position:absolute;right:var(--pad);top:22px;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid #000;background:none;font:600 15px Inter,Helvetica,sans-serif;color:#000;cursor:pointer;z-index:3}
 .reduced #intro{display:none}
 .stage{position:absolute;inset:0;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro img{filter:brightness(0)}.word{position:absolute;left:0;right:0;top:max(20%,168px);text-align:center;white-space:nowrap;font-size:var(--fs,16vw)}
+#intro img{filter:brightness(0)}.word{position:absolute;left:0;right:0;top:max(20%,min(168px,31%));text-align:center;white-space:nowrap;font-size:var(--fs,16vw)}
 .word.b{clip-path:inset(-10% 100% -10% 0)}
 .man{position:absolute;left:0;bottom:0;overflow:visible;will-change:transform}
 </style>
@@ -36,31 +36,36 @@ nav .lg{position:relative;flex:none;width:176px;aspect-ratio:900/172;margin-righ
 nav a{text-decoration:none;font-weight:600;font-size:16px}nav a.t{padding:12px 0}nav a.t:hover{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:6px}
 nav .bl,[data-mode=dark] nav .n{display:none}[data-mode=dark] nav .bl{display:block}
 nav .btn{white-space:nowrap;padding:0 22px;min-height:46px}
-@media(max-width:820px){nav{padding-left:18px;gap:6px}nav .t{display:none}nav .lg{width:138px;margin-right:10px}nav .btn{padding:0 16px;font-size:15px;min-height:44px}}
+#mode,#bg{flex:none;width:46px;height:46px;border-radius:50%;padding:0;cursor:pointer;display:grid;place-items:center;position:relative}
+#mode{border:2px solid var(--ink);background:none;color:var(--ink);margin-right:-16px}#mode:hover{background:var(--ink);color:var(--bg)}
+#mode svg{width:22px;height:22px;grid-area:1/1;transition:transform .5s,opacity .3s}#mode .su{opacity:0;transform:rotate(-90deg) scale(.4)}[data-mode=dark] #mode .su{opacity:1;transform:none}[data-mode=dark] #mode .mo{opacity:0;transform:rotate(90deg) scale(.4)}
+#bg{display:none;border:0;background:var(--o)}#bg i{position:absolute;left:12px;width:22px;height:4px;border-radius:4px;background:#000;transition:transform .45s cubic-bezier(.7,0,.2,1),height .3s,opacity .3s}
+#bg i:nth-child(1){top:15px}#bg i:nth-child(2){top:23px}#bg i:nth-child(3){top:23px;left:25px;width:5px;height:12px;border-radius:0 0 5px 5px;transform-origin:50% 0}
+#bg:hover i:nth-child(3){height:16px}#bg[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}#bg[aria-expanded=true] i:nth-child(2){transform:translateY(-2px) rotate(-45deg)}#bg[aria-expanded=true] i:nth-child(3){transform:translateY(26px);opacity:0}
+@media(max-width:1020px){nav{gap:8px;padding-left:20px;width:calc(100vw - 2*var(--pad));max-width:560px}nav .t,nav .btn{display:none}nav .lg{width:min(170px,44vw);margin-right:auto}#mode{margin-right:0}#bg{display:block}}
+#menu{position:fixed;inset:0;z-index:47;visibility:hidden;background:var(--o);color:#000;--ln:#000;--sk:#fff;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:104px max(var(--pad),24px) 30px;clip-path:inset(0 0 100% 0)}
+#menu a{text-decoration:none}#menu .l{display:block;width:fit-content;font-weight:600;font-size:clamp(34px,min(15.6vw,9.5svh),104px);line-height:1.06;letter-spacing:-.05em;padding:.03em 0;background:linear-gradient(#000,#000) 0 92%/0 .07em no-repeat;transition:background-size .4s}#menu .l:hover,#menu .l:focus-visible{background-size:100% .07em}
+#menu .btn{background:#000;color:#fff;margin-top:26px;min-height:58px;font-size:18px;align-self:flex-start}
+#menu .b{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:20px}#menu .b a{display:block;white-space:nowrap;font-weight:600;font-size:16px;padding:6px 0}#menu svg{width:min(34vw,26svh,250px);height:auto;flex:none;overflow:visible}
 </style>
-<style>
-#mode{position:fixed;z-index:45;right:var(--pad);bottom:22px;width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
-#mode svg{width:26px;height:26px;grid-area:1/1;transition:transform .5s,opacity .3s}#mode .su{opacity:0;transform:rotate(-90deg) scale(.4)}
-[data-mode=dark] #mode{background:#fff;color:#000;border-color:#000}[data-mode=dark] #mode .su{opacity:1;transform:none}[data-mode=dark] #mode .mo{opacity:0;transform:rotate(90deg) scale(.4)}
-</style>
-<button id="mode" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.8 8.8 0 0 1 9.500 3.500a8.800 8.800 0 1 0 11 11Z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg></button>
-<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img class="bl" src="img/logo-blanc.png" alt=""><img class="n" src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="t" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a></nav>
+<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img class="bl" src="img/logo-blanc.png" alt=""><img class="n" src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="t" href="#plan">Nous trouver</a><button id="mode" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.8 8.8 0 0 1 9.500 3.500a8.800 8.800 0 1 0 11 11Z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg></button><a class="btn" href="#devis">Demander un devis</a><button id="bg" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></nav>
+<div id="menu"><a class="l" href="#preparation">Préparation</a><a class="l" href="#revetements">Revêtements</a><a class="l" href="#realisations">Réalisations</a><a class="l" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a><div class="b"><div><a href="tel:+41798566000">+41 79 856 60 00</a><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a></div><svg data-pose="jump"></svg></div></div>
 
 <style>
-#haut{height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#000}
+#haut{height:100vh;height:100svh;min-height:min(560px,100svh);overflow:hidden;color:#fff;background:#000}
 #haut canvas,#haut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #haut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 62%),linear-gradient(0deg,#000a,#0000 40%)}
 #haut div{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,70px)}
-h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
+h1{font-size:clamp(56px,min(15vw,27vh),270px);line-height:.88}
 #haut .r{position:static;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:28px}
 #haut p{max-width:46ch;font-size:18px}h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}h1 i{display:block;font-style:normal}
-@media(max-width:700px){#haut canvas,#haut>img{object-position:62% 50%}#haut::after{background:linear-gradient(0deg,#000d 20%,#0000 80%)}}
+@media(max-height:520px){#haut .r{margin-top:14px;gap:10px 30px}#haut p{font-size:16px}.lay h3{font-size:28px}.lay p{font-size:15px;margin-top:6px}.lay .tx{padding:14px 18px}}@media(max-width:700px){#haut canvas,#haut>img{object-position:62% 50%}#haut::after{background:linear-gradient(0deg,#000d 20%,#0000 80%)}}
 </style>
 <section id="haut" data-nav="dk"><img src="img/hero.jpg" alt="Résine orange brillante coulée sur une surface noire"><canvas aria-hidden="true"></canvas>
 <div><h1><span><i>Des sols</i></span><span><i>en résine</i></span></h1><div class="r"><p>Étude, préparation du support et application du revêtement. À Cornaux, dans le canton de Neuchâtel.</p><a class="btn" href="#devis">Demander un devis</a></div></div></section>
 
 <style>
-.scene{height:270vh}.scene .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene{height:306vh}.scene+style+section{margin-top:-100vh}.reduced .scene+style+section{margin-top:0}.scene .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .scene[data-nav=auto] .cap{color:var(--ink)}.scene .cap{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:var(--ct,120px);transform:translateY(-100%);margin:0 auto;max-width:70ch;text-align:center;text-wrap:balance;font-size:clamp(18px,1.9vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:500}
 .reduced .scene{height:100vh}
 </style>
@@ -70,7 +75,7 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 #preparation{background:var(--g);color:var(--ink)}#preparation .hd{display:grid;grid-template-columns:1.5fr 1fr;gap:30px 6vw;align-items:end;margin-bottom:clamp(40px,6vw,90px)}
 .tec{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}.tec article{border-top:2px solid var(--ink);padding:24px 0 46px}.tec p{margin-top:12px}
 .tec .ph{grid-row:span 4;overflow:hidden;border-radius:18px;min-height:380px;position:relative}.tec .ph img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
-.tec .l{grid-column:2}@media(max-width:820px){#preparation .hd,.tec{grid-template-columns:minmax(0,1fr)}.tec .l{grid-column:1}.tec .ph{grid-row:auto;min-height:300px;margin-bottom:34px}}
+.tec .l{grid-column:2}@media(max-width:820px){.tec article{padding:20px 0 30px}#preparation .hd,.tec{grid-template-columns:minmax(0,1fr)}.tec .l{grid-column:1}.tec .ph{grid-row:auto;min-height:300px;margin-bottom:34px}}
 </style>
 <section id="preparation" data-nav="auto"><div class="in"><div class="hd"><h2>Un bon sol commence dessous</h2><p>La technique dépend du type de support, de son état et de la résine prévue. Nous en maîtrisons quatre.</p></div>
 <div class="tec"><div class="ph"><img src="img/machines.jpg" alt="Aspirateurs industriels et ponceuse orange alignés sur un chantier"></div>
@@ -82,8 +87,8 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 <section class="scene" data-nav="auto"><div class="pin"><div class="stage" data-word="Couler" data-tool="pour" data-wall="#d9dcdb" data-ghost="#c8cccb" data-ink="#ff6b00" data-from="clean" data-to="orange"></div><p class="cap">Puis la résine : elle s’étale à la raclette et se tend toute seule.</p></div></section>
 
 <style>
-#revetements{background:var(--o)}#revetements .in{padding-bottom:18vh}#revetements h2{margin-bottom:26px}
-.lay{position:sticky;top:calc(94px + var(--i)*10px);margin-top:9vh;height:76vh;min-height:470px;border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
+#revetements{background:var(--o)}#revetements .in{padding-bottom:7vh}#revetements h2{margin-bottom:26px}
+.lay{position:sticky;top:calc(94px + var(--i)*10px);margin-top:5vh;height:76vh;min-height:min(470px,calc(100vh - 112px));border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
 .lay canvas{position:absolute;inset:0;width:100%;height:100%}
 .lay .tx{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(560px,calc(100% - 24px));background:#000;border-radius:16px;padding:clamp(20px,2.4vw,34px)}
 .lay h3{font-size:clamp(34px,4.6vw,72px)}.lay p{margin-top:14px}.lay b{display:block;margin-top:14px;color:var(--o)}
@@ -94,12 +99,12 @@ h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
 <section class="scene" data-nav="lt" data-o="1"><div class="pin"><div class="stage" style="--ln:#000;--sk:#fff" data-word="Semer" data-tool="flakes" data-wall="#ff6b00" data-ghost="#f05f00" data-ink="#fff" data-from="orange" data-to="flakes"></div><p class="cap">Les flocons de vinyle se sèment à la volée dans la résine fraîche.</p></div></section>
 
 <style>
-#realisations{background:#000;color:#fff;height:620vh}#realisations .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1300px}
+#realisations{background:#000;color:#fff;height:520vh}#realisations .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1300px}
 #realisations h2{position:absolute;left:0;top:50%;white-space:nowrap;transform:translateY(-50%);font-size:clamp(58px,28vw,450px);color:#fff;will-change:transform}
 #sp{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 #sp button{position:absolute;width:var(--cw);height:var(--ch);left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;will-change:transform}
 #sp img{width:100%;height:100%;object-fit:cover}#sp i{position:absolute;inset:0;background:#000}
-#cp{position:absolute;left:var(--pad);right:96px;bottom:34px;line-height:1.2;font-weight:700;font-size:18px;z-index:3}
+#cp{position:absolute;left:var(--pad);right:var(--pad);bottom:30px;line-height:1.2;font-weight:700;font-size:18px;z-index:3}
 .reduced #realisations{height:auto}.reduced #realisations .pin{height:auto;position:static;padding:90px var(--pad)}.reduced #realisations h2{font-size:clamp(50px,15vw,200px);position:static;transform:none;margin-bottom:30px}.reduced #sp{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.reduced #sp button{position:relative;left:0;top:0;width:100%;height:240px}.reduced #sp i,.reduced #cp{display:none}
 dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}dialog::backdrop{background:#000d}dialog img{max-height:78vh;border-radius:16px}dialog div{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;font-weight:700}
 </style>
@@ -113,7 +118,7 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}
 #secteurs li{font:600 clamp(38px,8.4vw,150px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em}
 #secteurs .sal{height:88vh;overflow:hidden;position:relative}#secteurs .sal img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
 .st{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 3vw;margin-top:clamp(40px,5vw,80px)}.st svg{width:100%;max-width:230px;height:auto;display:block;overflow:visible;margin-bottom:12px}.st h3{border-top:2px solid var(--ink);padding-top:18px}.st p{margin-top:10px}
-@media(max-width:900px){.st{grid-template-columns:1fr 1fr}.st svg{max-width:150px}}@media(max-width:460px){.st{grid-template-columns:1fr}}
+@media(max-width:900px){.st{grid-template-columns:1fr 1fr}.st svg{max-width:170px}}@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr);gap:0}.st article{display:grid;grid-template-columns:108px minmax(0,1fr);column-gap:18px;border-top:2px solid var(--ink);padding:18px 0;align-items:start}.st svg{grid-row:span 2;margin:0}.st h3{border:0;padding-top:16px}.st p{margin-top:4px}#secteurs li{font-size:10.8vw}#secteurs .sal{height:62vh}}
 </style>
 <section id="secteurs" data-nav="auto"><div class="in"><h2 style="font-size:clamp(28px,3vw,48px);letter-spacing:-.03em">Là où nos sols travaillent</h2><ul><li>Espaces industriels</li><li>Garages</li><li>Parkings intérieurs</li><li>Agroalimentaire</li><li>Écoles</li><li>Commerces</li><li>Pharmaceutique</li><li>Résidences privées</li></ul></div>
 <div class="sal"><img src="img/salle.jpg" alt="Grande halle en béton avec un sol en résine orange brillant"></div>
@@ -124,32 +129,23 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}
 #contact .g>div{position:sticky;top:110px}#contact .tel{display:block;font:600 clamp(36px,4.4vw,76px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em;text-decoration:none;margin-top:34px;white-space:nowrap}
 #contact .m{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;font-size:19px;font-weight:600}#contact .m .btn{background:#000;color:#fff}
 #contact svg.j{width:100%;max-width:300px;margin-top:40px;overflow:visible;display:block}
-form{--ln:var(--ink);--sk:var(--bg);background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
-form>*{grid-column:1/-1}form .h{grid-column:auto}
-form label,legend{font-weight:600;font-size:16px;padding:0}fieldset{border:0;padding:0;margin:0}
-form input:not([type=radio]),select,textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 20px Inter,Helvetica,sans-serif}
-form :is(input,select,textarea):focus{outline:0;border-color:var(--o);box-shadow:0 2px 0 var(--o)}textarea{resize:vertical;min-height:110px}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}.pick span{display:flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-size:16px}
-.pick input:checked+span{background:var(--o);border-color:var(--o);color:#000}.pick input:focus-visible+span{outline:3px solid var(--o);outline-offset:3px}
+form{--ln:var(--ink);--sk:var(--bg);background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+form label{font-weight:600;font-size:17px}
+form input,textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 22px Inter,Helvetica,sans-serif}
+form :is(input,textarea):focus{outline:0;border-color:var(--o);box-shadow:0 2px 0 var(--o)}textarea{resize:vertical;min-height:110px}
 form .er{color:#c22;font-size:15px;font-weight:600;margin-top:6px}[data-mode=dark] form .er{color:#ff8a7a}form .er:empty{display:none}form [aria-invalid=true]{border-color:#c22}
 .hp{position:absolute;left:-9999px}
 #bar{position:relative;height:100px}#bar i{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:9px;background:var(--g);overflow:hidden}#bar b{position:absolute;inset:0;background:var(--o);transform-origin:0 0;transform:scaleX(0)}
 #bar svg{position:absolute;left:0;bottom:10px;height:88px;width:86px;overflow:visible}
 form .go{min-height:60px;font-size:18px;justify-content:center;width:100%}
 #out{border-radius:16px;background:var(--g);padding:20px}#out[hidden]{display:none}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.45 Inter,Helvetica,sans-serif;margin:12px 0}
-@media(max-width:960px){#contact .g>div{position:static}#contact .g{grid-template-columns:minmax(0,1fr)}#contact svg.j{display:none}}@media(max-width:560px){form .h{grid-column:1/-1}}
+@media(max-width:960px){#contact .g>div{position:static}#contact .g{grid-template-columns:minmax(0,1fr)}#contact svg.j{display:none}}
 </style>
 <section id="contact" data-nav="lt" data-o="1"><div class="in"><div class="g"><div><h2>Parlons de votre sol</h2><a class="tel" href="tel:+41798566000">+41 79 856 60 00</a><div class="m"><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a><button class="btn" id="copy">Copier l’adresse</button></div><svg class="j" data-pose="jump"></svg></div>
 <form id="devis" novalidate>
-<h3>Demander un devis</h3>
-<fieldset><legend>Quel type de lieu ?</legend><div class="pick" id="p-lieu"></div></fieldset>
-<fieldset><legend>Quelle finition vous plaît ?</legend><div class="pick" id="p-fini"></div></fieldset>
-<div class="h"><label for="f-surf">Surface en m² (environ)</label><input id="f-surf" name="Surface" inputmode="numeric" autocomplete="off"></div>
-<div class="h"><label for="f-ville">Lieu du chantier</label><input id="f-ville" name="Lieu du chantier" autocomplete="address-level2"></div>
-<div class="h"><label for="f-nom">Nom</label><input id="f-nom" name="Nom" autocomplete="name" required aria-describedby="e-nom"><p class="er" id="e-nom"></p></div>
-<div class="h"><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="Téléphone" type="tel" autocomplete="tel"></div>
-<div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
-<div><label for="f-msg">Votre projet</label><textarea id="f-msg" name="Message" required aria-describedby="e-msg"></textarea><p class="er" id="e-msg"></p></div>
+<div><label for="f-nom">Votre nom</label><input id="f-nom" name="Nom" autocomplete="name" required aria-describedby="e-nom"><p class="er" id="e-nom"></p></div>
+<div><label for="f-mail">E-mail ou téléphone</label><input id="f-mail" name="Contact" autocomplete="email" required aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
+<div><label for="f-msg">Votre projet</label><textarea id="f-msg" name="Message" rows="3" required aria-describedby="e-msg"></textarea><p class="er" id="e-msg"></p></div>
 <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div id="bar" aria-hidden="true"><i><b></b></i><svg></svg></div>
 <button class="btn go">Envoyer la demande</button>
@@ -157,22 +153,23 @@ form .go{min-height:60px;font-size:18px;justify-content:center;width:100%}
 </form></div></div></section>
 
 <style>
-#plan{height:210vh;background:#e0e0e0}[data-mode=dark] #plan{background:#202020}#plan .pin{--cy:50%;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 20%}
+#plan{height:170vh;background:#e0e0e0}[data-mode=dark] #plan{background:#202020}#plan .pin{--cy:50%;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 20%}
 #mp{position:absolute;left:50%;top:var(--cy);width:max(120vw,150vh);aspect-ratio:4/3;translate:-50% -50%;will-change:transform}
 #mp img{position:absolute;inset:0;width:100%;height:100%}#mp .s,[data-mode=dark] #mp .c{display:none}[data-mode=dark] #mp .s{display:block}
 #mp span{position:absolute;translate:-50% -50%;white-space:nowrap;font-weight:600;font-size:15px;letter-spacing:-.01em;padding:3px 11px;border-radius:99px;background:var(--ink);color:var(--bg)}
 #ici{position:absolute;left:50%;top:var(--cy);width:0;height:0;z-index:2}#ici svg{position:absolute;width:170px;height:173px;left:-74px;bottom:-14px;overflow:visible}#ici::before{content:"";position:absolute;width:120px;height:44px;left:-60px;top:-22px;border-radius:50%;background:var(--o);border:3px solid #000}
 #adr{position:absolute;z-index:3;left:var(--pad);bottom:28px;width:min(400px,calc(100% - 2*var(--pad)));background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:26px;padding:26px}
 #adr h3{font-size:clamp(30px,2.8vw,42px)}#adr p{margin-top:12px}#adr .btn{margin-top:18px}
-#plan small{position:absolute;z-index:3;right:calc(var(--pad) + 70px);bottom:30px;font-size:13px;padding:3px 9px;border-radius:9px;background:var(--bg);color:var(--ink)}
-.reduced #plan{height:100vh}@media(max-width:820px){#plan .pin{--cy:33%}#adr{bottom:92px;padding:20px}#plan small{bottom:36px}#mp span{font-size:13px}}
+#plan small{position:absolute;z-index:3;right:var(--pad);bottom:28px;font-size:13px;padding:3px 9px;border-radius:9px;background:var(--bg);color:var(--ink)}
+.reduced #plan{height:100vh}@media(max-width:820px){#plan .pin{--cy:36%}#adr{bottom:56px;padding:20px}#adr h3{font-size:28px}#adr p{font-size:16px;margin-top:8px}#adr .btn{margin-top:14px}#plan small{bottom:16px}#mp span{font-size:13px}}
+@media(max-height:520px){#ici svg{width:120px;height:122px;left:-52px}#adr p+p{display:none}#adr{padding:16px;bottom:16px;width:300px}}
 </style>
 <section id="plan" aria-label="Où nous trouver"><div class="pin"><div id="mp"><img class="c" src="img/plan-clair.jpg" alt="Plan de Cornaux avec l’adresse au centre"><img class="s" src="img/plan-sombre.jpg" alt=""><span style="left:42.800%;top:58.200%">Gare de Cornaux</span><span style="left:27%;top:62%">Village de Cornaux</span><span style="left:80%;top:38%">Zone industrielle</span></div>
 <div id="ici"><svg data-pose="talk"></svg></div>
 <div id="adr"><h3>Chemin des Nageux 13</h3><p>2087 Cornaux, Suisse<br>La gare est à moins de 200 m à vol d’oiseau.</p><p>Lundi à vendredi : 7 h à 12 h, 13 h à 18&nbsp;h&nbsp;30<br>Samedi : 8 h à 12 h</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chemin+des+Nageux+13%2C+2087+Cornaux" target="_blank" rel="noopener">Voir l’itinéraire</a></div>
 <small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small></div></section>
 <style>
-footer{background:#000;color:#fff;padding:60px var(--pad) 96px;overflow:hidden}footer .rf{position:relative;font-size:min(20vw,400px);text-align:center;white-space:nowrap;line-height:.86}
+footer{background:#000;color:#fff;padding:60px var(--pad) 34px;overflow:hidden}footer .rf{position:relative;font-size:min(20vw,400px);text-align:center;white-space:nowrap;line-height:.86}
 footer .rf span{display:block}footer .rf .d{transform:scaleY(-1);color:var(--o);-webkit-mask:linear-gradient(0deg,#000a,#0000 85%);mask:linear-gradient(0deg,#000a,#0000 85%);margin-top:-.06em}
 footer .f{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:26px}footer a{padding:10px 0}
 </style>
