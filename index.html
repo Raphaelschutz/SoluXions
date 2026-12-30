@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Sols SoluXions SA</title>
+<meta name="claude:search" content="Site vitrine d'une entreprise de revêtements de sol en résine : intro animée, bonhomme en traits qui réalise le sol étape par étape au défilement, finitions en couches empilées, galerie de chantiers en spirale 3D et contact. Orange, noir, blanc et gris béton, bouton clair/sombre, effets GSAP au scroll.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap">
+<style>
+:root{color-scheme:light;--o:#ff6b00;--k:#000;--w:#fff;--g:#d9dcdb;--pad:max(4vw,18px);--bg:#fff;--ink:#000;--ln:#000;--sk:#fff}
+:root[data-mode=dark]{color-scheme:dark;--g:#1f1f1f;--bg:#111;--ink:#fff;--ln:#fff;--sk:#111}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#000;color:#000;font:500 17px/1.45 Inter,Helvetica,sans-serif;font-variation-settings:'opsz' 32;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.big{font-family:Inter,Helvetica,sans-serif;font-weight:600;line-height:.95;letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(44px,8.6vw,144px)}h3{font-size:clamp(26px,2.7vw,42px);letter-spacing:-.03em;line-height:1.05}
+p{max-width:58ch}a{color:inherit}img{display:block;max-width:100%}
+section{position:relative}.in{padding:clamp(70px,11vw,170px) var(--pad)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--o);color:#000;font:600 16px Inter,Helvetica,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#ffa05c}:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>try{if(localStorage.getItem('sols-mode')==='dark')document.documentElement.dataset.mode='dark'}catch{}</script></head><body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:#d9dcdb;overflow:hidden}
+#intro img{position:absolute;left:50%;top:50%;width:min(70vw,640px);transform:translate(-50%,-50%);opacity:0}
+#intro #skip{color:var(--ink);border-color:var(--ink)}#skip{position:absolute;right:var(--pad);top:22px;min-height:44px;padding:0 20px;border-radius:99px;border:2px solid #000;background:none;font:600 15px Inter,Helvetica,sans-serif;color:#000;cursor:pointer;z-index:3}
+.reduced #intro{display:none}
+.stage{position:absolute;inset:0;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro img{filter:brightness(0)}.word{position:absolute;left:0;right:0;top:max(19%,152px);text-align:center;white-space:nowrap;font-size:var(--fs,16vw)}
+.word.b{clip-path:inset(-10% 100% -10% 0)}
+.man{position:absolute;left:0;bottom:0;overflow:visible;will-change:transform}
+</style>
+<div id="intro"><div class="stage" data-word="SoluXions" data-tool="pour" data-wall="#d9dcdb" data-ghost="#c3c7c6" data-ink="#ff6b00" data-from="rough" data-to="orange"></div><img src="img/logo.png" alt=""><button id="skip">Passer l’intro</button></div>
+
+<style>
+nav{position:fixed;z-index:40;left:0;right:0;top:0;padding:16px var(--pad);display:flex;gap:26px;align-items:center;color:#fff;transition:color .3s,transform .45s}.hid nav:not(:focus-within){transform:translateY(-110%)}.on-o nav .n{filter:brightness(0)}
+nav .lg{position:relative;width:190px;aspect-ratio:900/172;margin-right:auto}nav .lg img{position:absolute;inset:0;width:100%;transition:opacity .3s}
+nav a{text-decoration:none;font-weight:700;font-size:16px;padding:10px 0}nav .lg{padding:0}
+.lt nav{color:#000}nav .n{opacity:0}.lt nav .n{opacity:1}.lt nav .bl{opacity:0}
+nav .btn{white-space:nowrap;padding:0 20px;min-height:46px;color:#000}.on-o nav .btn{background:#000;color:#fff}
+@media(max-width:820px){nav .t{display:none}nav .lg{width:140px}}
+</style>
+<style>
+#mode{position:fixed;z-index:45;right:var(--pad);bottom:22px;width:54px;height:54px;border-radius:50%;border:2px solid #fff;background:#000;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+#mode svg{width:26px;height:26px;grid-area:1/1;transition:transform .5s,opacity .3s}#mode .su{opacity:0;transform:rotate(-90deg) scale(.4)}
+[data-mode=dark] #mode{background:#fff;color:#000;border-color:#000}[data-mode=dark] #mode .su{opacity:1;transform:none}[data-mode=dark] #mode .mo{opacity:0;transform:rotate(90deg) scale(.4)}
+</style>
+<button id="mode" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre"><svg class="mo" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5A8.8 8.8 0 0 1 9.500 3.500a8.800 8.800 0 1 0 11 11Z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.800v2.400M12 19.800v2.400M1.800 12h2.400M19.800 12h2.400M4.800 4.800l1.700 1.700M17.500 17.500l1.700 1.700M4.800 19.200l1.700-1.700M17.500 6.500l1.700-1.700"/></svg></button>
+<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img class="bl" src="img/logo-blanc.png" alt=""><img class="n" src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="btn" href="#contact">Demander un devis</a></nav>
+
+<style>
+#haut{height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#000}
+#haut canvas,#haut>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#haut::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0000 62%),linear-gradient(0deg,#000a,#0000 40%)}
+#haut div{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,70px)}
+h1{font-size:clamp(64px,min(15vw,27vh),270px);line-height:.88}
+#haut .r{position:static;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:28px}
+#haut p{max-width:46ch;font-size:18px}h1 span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}h1 i{display:block;font-style:normal}
+@media(max-width:700px){#haut canvas,#haut>img{object-position:62% 50%}#haut::after{background:linear-gradient(0deg,#000d 20%,#0000 80%)}}
+</style>
+<section id="haut" data-nav="dk"><img src="img/hero.jpg" alt="Résine orange brillante coulée sur une surface noire"><canvas aria-hidden="true"></canvas>
+<div><h1><span><i>Des sols</i></span><span><i>en résine</i></span></h1><div class="r"><p>Étude, préparation du support et application du revêtement. À Cornaux, dans le canton de Neuchâtel.</p><a class="btn" href="#contact">Demander un devis</a></div></div></section>
+
+<style>
+.scene{height:270vh}.scene .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene[data-nav=auto] .cap{color:var(--ink)}.scene .cap{position:absolute;z-index:4;left:var(--pad);top:92px;font-size:clamp(17px,1.5vw,21px);font-weight:650;max-width:min(70ch,calc(100% - 2*var(--pad)))}
+.reduced .scene{height:100vh}
+</style>
+<section class="scene" data-nav="auto"><div class="pin"><div class="stage" data-word="Préparer" data-tool="grind" data-wall="#ffffff" data-ghost="#e8eaea" data-ink="#ff6b00" data-from="rough" data-to="clean"></div><p class="cap">D’abord le support : on décape le béton pour que la résine accroche.</p></div></section>
+
+<style>
+#preparation{background:var(--g);color:var(--ink)}#preparation .hd{display:grid;grid-template-columns:1.5fr 1fr;gap:30px 6vw;align-items:end;margin-bottom:clamp(40px,6vw,90px)}
+.tec{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}.tec article{border-top:2px solid var(--ink);padding:24px 0 46px}.tec p{margin-top:12px}
+.tec .ph{grid-row:span 4;overflow:hidden;border-radius:18px;min-height:380px;position:relative}.tec .ph img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
+.tec .l{grid-column:2}@media(max-width:820px){#preparation .hd,.tec{grid-template-columns:minmax(0,1fr)}.tec .l{grid-column:1}.tec .ph{grid-row:auto;min-height:300px;margin-bottom:34px}}
+</style>
+<section id="preparation" data-nav="auto"><div class="in"><div class="hd"><h2>Un bon sol commence dessous</h2><p>La technique dépend du type de support, de son état et de la résine prévue. Nous en maîtrisons quatre.</p></div>
+<div class="tec"><div class="ph"><img src="img/machines.jpg" alt="Aspirateurs industriels et ponceuse orange alignés sur un chantier"></div>
+<article class="l"><h3>Grenaillage</h3><p>Des microbilles d’acier sont projetées à grande vitesse, en circuit fermé avec aspiration. Ni eau, ni produit chimique, ni séchage.</p></article>
+<article class="l"><h3>Ponçage diamant</h3><p>Un disque diamant adapté au béton retire la matière, au sol comme aux murs.</p></article>
+<article class="l"><h3>Rabotage</h3><p>Décapage en profondeur, de quelques millimètres à plusieurs centimètres, souvent suivi d’un ponçage.</p></article>
+<article class="l"><h3>Reprofilage</h3><p>Un mortier de résine époxy répare les supports très dégradés. On peut reprendre le travail 24 h après.</p></article></div></div></section>
+
+<section class="scene" data-nav="auto"><div class="pin"><div class="stage" data-word="Couler" data-tool="pour" data-wall="#d9dcdb" data-ghost="#c8cccb" data-ink="#ff6b00" data-from="clean" data-to="orange"></div><p class="cap">Puis la résine : elle s’étale à la raclette et se tend toute seule.</p></div></section>
+
+<style>
+#revetements{background:var(--o)}#revetements .in{padding-bottom:18vh}#revetements h2{margin-bottom:26px}
+.lay{position:sticky;top:calc(9vh + var(--i)*12px);margin-top:9vh;height:76vh;min-height:470px;border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
+.lay canvas{position:absolute;inset:0;width:100%;height:100%}
+.lay .tx{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(560px,calc(100% - 24px));background:#000;border-radius:16px;padding:clamp(20px,2.4vw,34px)}
+.lay h3{font-size:clamp(34px,4.6vw,72px)}.lay p{margin-top:14px}.lay b{display:block;margin-top:14px;color:var(--o)}
+.ral{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ral button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer}.ral button[aria-pressed=true]{outline:3px solid var(--o);outline-offset:3px}
+</style>
+<section id="revetements" data-nav="lt" data-o="1"><div class="in"><h2>Six finitions, une surface sans joint</h2><p>Ce sont des systèmes types. Ils s’adaptent au sol existant et au résultat souhaité.</p><div id="lays"></div></div></section>
+
+<section class="scene" data-nav="lt" data-o="1"><div class="pin"><div class="stage" style="--ln:#000;--sk:#fff" data-word="Semer" data-tool="flakes" data-wall="#ff6b00" data-ghost="#f05f00" data-ink="#fff" data-from="orange" data-to="flakes"></div><p class="cap">Les flocons de vinyle se sèment à la volée dans la résine fraîche.</p></div></section>
+
+<style>
+#realisations{background:#000;color:#fff;height:620vh}#realisations .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1300px}
+#realisations h2{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);font-size:clamp(58px,16vw,330px);color:#fff}
+#sp{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#sp button{position:absolute;width:var(--cw);height:var(--ch);left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);padding:0;border:0;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;will-change:transform}
+#sp img{width:100%;height:100%;object-fit:cover}#sp i{position:absolute;inset:0;background:#000}
+#cp{position:absolute;left:var(--pad);bottom:34px;font-weight:700;font-size:18px;z-index:3}
+.reduced #realisations{height:auto}.reduced #realisations .pin{height:auto;position:static;padding:90px var(--pad)}.reduced #realisations h2{position:static;transform:none;margin-bottom:30px}.reduced #sp{position:static;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.reduced #sp button{position:relative;left:0;top:0;width:100%;height:240px}.reduced #sp i,.reduced #cp{display:none}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}dialog::backdrop{background:#000d}dialog img{max-height:78vh;border-radius:16px}dialog div{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:14px;font-weight:700}
+</style>
+<section id="realisations" data-nav="dk"><div class="pin"><h2>Réalisations</h2><div id="sp"></div><p id="cp" aria-live="off"></p></div></section>
+<dialog id="dlg"><img alt=""><div><span></span><button class="btn">Fermer</button></div></dialog>
+
+<section class="scene" data-nav="dk"><div class="pin"><div class="stage" data-word="Vernir" data-tool="roll" data-wall="#000000" data-ghost="#1d1d1d" data-ink="#ff6b00" style="--ln:#fff;--sk:#000" data-from="flakes" data-to="white"></div><p class="cap" style="color:#fff">Au rouleau, la couche de finition protège et donne son brillant au sol.</p></div></section>
+
+<style>
+#secteurs{background:var(--bg);color:var(--ink)}#secteurs ul{list-style:none;padding:0;margin-top:clamp(30px,5vw,70px)}
+#secteurs li{font:600 clamp(38px,8.4vw,150px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em}
+#secteurs .sal{height:88vh;overflow:hidden;position:relative}#secteurs .sal img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+#secteurs small{display:block;padding:12px var(--pad) 0;font-size:14px;opacity:.75}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 3vw;margin-top:clamp(40px,5vw,80px)}.st svg{width:100%;max-width:230px;height:auto;display:block;overflow:visible;margin-bottom:12px}.st h3{border-top:2px solid var(--ink);padding-top:18px}.st p{margin-top:10px}
+@media(max-width:900px){.st{grid-template-columns:1fr 1fr}.st svg{max-width:150px}}@media(max-width:460px){.st{grid-template-columns:1fr}}
+</style>
+<section id="secteurs" data-nav="auto"><div class="in"><h2 style="font-size:clamp(28px,3vw,48px);letter-spacing:-.03em">Là où nos sols travaillent</h2><ul><li>Espaces industriels</li><li>Garages</li><li>Parkings intérieurs</li><li>Agroalimentaire</li><li>Écoles</li><li>Commerces</li><li>Pharmaceutique</li><li>Résidences privées</li></ul></div>
+<div class="sal"><img src="img/salle.jpg" alt="Grande halle en béton avec un sol en résine orange brillant"></div><small>Image d’ambiance générée par IA, ce n’est pas un chantier réalisé.</small>
+<div class="in"><h2>De l’idée au sol fini</h2><div class="st"><article><svg data-pose="talk"></svg><h3>On discute</h3><p>Vous nous présentez votre besoin et le lieu.</p></article><article><svg data-pose="think"></svg><h3>On analyse</h3><p>Nous étudions la demande et préparons le devis.</p></article><article><svg data-pose="show"></svg><h3>On présente</h3><p>Vous validez le système, les couleurs et la finition.</p></article><article><svg data-pose="work"></svg><h3>On construit</h3><p>Préparation, application et suivi du chantier.</p></article></div></div></section>
+
+<style>
+#contact{--ln:#000;--sk:#fff;background:var(--o);overflow:hidden}#contact .g{display:grid;grid-template-columns:1.5fr 1fr;gap:40px 5vw;align-items:end}
+#contact .tel{display:block;font:600 clamp(38px,6.4vw,112px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em;text-decoration:none;margin-top:34px;white-space:nowrap}
+#contact .m{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px;font-size:20px;font-weight:700}#contact .btn{background:#000;color:#fff}
+#contact svg.j{width:100%;max-width:380px;justify-self:center;overflow:visible}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 4vw;margin-top:clamp(40px,6vw,90px);border-top:2px solid #000;padding-top:24px}dt{font-weight:800}dd{margin:0}
+footer{background:#000;color:#fff;padding:60px var(--pad) 96px;overflow:hidden}footer .rf{position:relative;font-size:min(20vw,400px);text-align:center;white-space:nowrap;line-height:.86}
+footer .rf span{display:block}footer .rf .d{transform:scaleY(-1);color:var(--o);-webkit-mask:linear-gradient(0deg,#000a,#0000 85%);mask:linear-gradient(0deg,#000a,#0000 85%);margin-top:-.06em}
+footer .f{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:26px}footer a{padding:10px 0}
+@media(max-width:820px){#contact .g,dl{grid-template-columns:minmax(0,1fr)}#contact svg.j{max-width:220px;justify-self:start}}
+</style>
+<section id="contact" data-nav="lt" data-o="1"><div class="in"><div class="g"><div><h2>Parlons de votre sol</h2><a class="tel" href="tel:+41798566000">+41 79 856 60 00</a><div class="m"><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a><button class="btn" id="copy">Copier l’adresse e-mail</button></div></div><svg class="j" data-pose="jump"></svg></div>
+<dl><div><dt>Atelier</dt><dd>Chemin des Nageux 13<br>2087 Cornaux, Suisse</dd></div><div><dt>Horaires</dt><dd>Lundi à vendredi : 7 h à 12 h, 13 h à 18 h 30<br>Samedi : 8 h à 12 h</dd></div><div><dt>Direction</dt><dd>Nicolas Brunner</dd></div></dl></div></section>
+<footer data-nav="dk"><div class="rf big" aria-hidden="true"><span>SoluXions</span><span class="d">SoluXions</span></div><div class="f"><span style="margin-right:auto;padding:10px 0">Sols SoluXions SA, revêtements en résine</span><a href="https://www.instagram.com/sols_soluxions_sa/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61556714840909">Facebook</a><a href="https://www.linkedin.com/company/sols-soluxions-sa/">LinkedIn</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body></html>
