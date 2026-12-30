@@ -202,7 +202,8 @@ else{
   ScrollTrigger.create({trigger:n,start:'top bottom',end:'bottom top',onUpdate:()=>s.ride(),onRefresh:()=>s.ride()})});
  const o={p:0};gsap.to(o,{p:1,ease:'none',onUpdate:()=>spin(o.p),scrollTrigger:{trigger:'#realisations',start:'top 30%',end:'bottom bottom',scrub:.6}});
  lays.forEach((l,i)=>i<lays.length-1&&gsap.to(l,{scale:.9+i*.012,ease:'none',scrollTrigger:{trigger:lays[i+1],start:'top bottom',end:'top 15%',scrub:true}}));
- $$('.ph img,.sal img').forEach(m=>gsap.fromTo(m,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
+ $$('.tec article').forEach((a,i)=>i&&ScrollTrigger.create({trigger:a,start:'top 62%',onEnter:()=>$$('.ph img')[i].classList.add('on'),onLeaveBack:()=>$$('.ph img')[i].classList.remove('on')}));
+ $$('.sal img').forEach(m=>gsap.fromTo(m,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
  gsap.utils.toArray('#secteurs li').forEach((l,i)=>gsap.fromTo(l,{fontWeight:200,opacity:.35},{fontWeight:600,opacity:1,ease:'none',scrollTrigger:{trigger:l,start:'top 92%',end:'top 48%',scrub:true}}));
  gsap.fromTo('#mp',{rotationX:62,rotationZ:-24,scale:1.5},{rotationX:0,rotationZ:0,scale:1.25,ease:'none',scrollTrigger:{trigger:'#plan',start:'top bottom',end:'bottom bottom',scrub:.6}});
  gsap.fromTo('.rf .d',{yPercent:-40},{yPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});

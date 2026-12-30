@@ -68,16 +68,16 @@ h1{font-size:clamp(56px,min(15vw,27vh),270px);line-height:.88}
 
 <style>
 #preparation{background:var(--g);color:var(--ink)}#preparation .hd{display:grid;grid-template-columns:1.5fr 1fr;gap:30px 6vw;align-items:end;margin-bottom:clamp(40px,6vw,90px)}
-.tec{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}.tec article{border-top:2px solid var(--ink);padding:24px 0 46px}.tec p{margin-top:12px}
-.tec .ph{grid-row:span 4;overflow:hidden;border-radius:18px;min-height:380px;position:relative}.tec .ph img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover}
-.tec .l{grid-column:2}@media(max-width:820px){.tec article{padding:20px 0 30px}#preparation .hd,.tec{grid-template-columns:minmax(0,1fr)}.tec .l{grid-column:1}.tec .ph{grid-row:auto;min-height:300px;margin-bottom:34px}}
+.tec{display:grid;grid-template-columns:1fr 1fr;gap:0 6vw}.tec article{border-top:2px solid var(--ink);padding:24px 0 clamp(60px,15vh,150px)}.tec article:last-child{padding-bottom:20px}.tec article img{display:none}.tec p{margin-top:12px}
+.tec .ph{grid-row:span 4;align-self:start;position:sticky;top:100px;overflow:hidden;border-radius:18px;aspect-ratio:1;max-height:calc(100vh - 130px);width:100%}.tec .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:clip-path .8s cubic-bezier(.7,0,.2,1),scale .8s}.tec .ph img:not(:first-child){clip-path:inset(100% 0 0 0);scale:1.12}.tec .ph img.on{clip-path:inset(0);scale:1}
+.tec .l{grid-column:2}@media(max-width:820px){.tec article{padding:20px 0 30px}#preparation .hd,.tec{grid-template-columns:minmax(0,1fr)}.tec .l{grid-column:1}.tec .ph{display:none}.tec article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-bottom:20px}}
 </style>
 <section id="preparation" data-nav="auto"><div class="in"><div class="hd"><h2>Un bon sol commence dessous</h2><p>La technique dépend du type de support, de son état et de la résine prévue. Nous en maîtrisons quatre.</p></div>
-<div class="tec"><div class="ph"><img src="img/machines.jpg" alt="Aspirateurs industriels et ponceuse orange alignés sur un chantier"></div>
-<article class="l"><h3>Grenaillage</h3><p>Des microbilles d’acier sont projetées à grande vitesse, en circuit fermé avec aspiration. Ni eau, ni produit chimique, ni séchage.</p></article>
-<article class="l"><h3>Ponçage diamant</h3><p>Un disque diamant adapté au béton retire la matière, au sol comme aux murs.</p></article>
-<article class="l"><h3>Rabotage</h3><p>Décapage en profondeur, de quelques millimètres à plusieurs centimètres, souvent suivi d’un ponçage.</p></article>
-<article class="l"><h3>Reprofilage</h3><p>Un mortier de résine époxy répare les supports très dégradés. On peut reprendre le travail 24 h après.</p></article></div></div></section>
+<div class="tec"><div class="ph"><img src="img/grenaillage.jpg" alt=""><img src="img/poncage.jpg" alt=""><img src="img/rabotage.jpg" alt=""><img src="img/beton.jpg" alt=""></div>
+<article class="l"><img src="img/grenaillage.jpg" alt="Grenailleuse bleue sur une dalle de béton"><h3>Grenaillage</h3><p>Des microbilles d’acier sont projetées à grande vitesse, en circuit fermé avec aspiration. Ni eau, ni produit chimique, ni séchage.</p></article>
+<article class="l"><img src="img/poncage.jpg" alt="Ouvrier avec une ponceuse diamant dans une halle"><h3>Ponçage diamant</h3><p>Un disque diamant adapté au béton retire la matière, au sol comme aux murs.</p></article>
+<article class="l"><img src="img/rabotage.jpg" alt="Ouvrier avec une raboteuse orange"><h3>Rabotage</h3><p>Décapage en profondeur, de quelques millimètres à plusieurs centimètres, souvent suivi d’un ponçage.</p></article>
+<article class="l"><img src="img/beton.jpg" alt="Surface de béton préparée, vue de près"><h3>Reprofilage</h3><p>Un mortier de résine époxy répare les supports très dégradés. On peut reprendre le travail 24 h après.</p></article></div></div></section>
 
 <section class="scene" data-nav="auto"><div class="pin"><div class="stage" data-word="Couler" data-tool="pour" data-wall="#d9dcdb" data-ghost="#c8cccb" data-ink="#ff6b00" data-from="clean" data-to="orange"></div><p class="cap">Puis la résine : elle s’étale à la raclette et se tend toute seule.</p></div></section>
 
