@@ -74,7 +74,7 @@ class Scene{
  theme(){const d={...this.o};if(dark())for(const k of['wall','ghost','from','to'])d[k]=DK[d[k]]||d[k];this.d=d;this.n.style.background=d.wall;this.wa.style.color=d.ghost;if(this.W)this.draw(this.p)}
  size(){const r=Math.min(devicePixelRatio||1,1.5);this.W=this.n.clientWidth;this.H=this.n.clientHeight;this.c.width=this.W*r;this.c.height=this.H*r;this.r=r;
   this.wa.style.setProperty('--fs','100px');const tw=(()=>{const q=document.createRange();q.selectNodeContents(this.wa);return q.getBoundingClientRect().width})()||600;
-  const fs=Math.min(this.W*.92/tw*100,this.H*.5);for(const w of[this.wa,this.wb])w.style.setProperty('--fs',fs+'px');
+  const fs=Math.min(this.W*.92/tw*100,this.H*.5);this.fs=fs;for(const w of[this.wa,this.wb])w.style.setProperty('--fs',fs+'px');
   this.n.parentNode.style.setProperty('--ct',Math.max(this.wa.offsetTop+fs*(this.o.word==='Préparer'?-.05:.03),this.W<760?150:128)+'px');
   this.mh=Math.min(this.H*.5,this.W*.72,460);this.s=this.mh/306;this.man.svg.style.width=300*this.s+'px';this.man.svg.style.height=this.mh+'px';this.draw(this.p)}
  draw(p){this.p=p;const{W,H,x,d,s}=this,back=d.tool!=='grind',mw=300*s;
@@ -130,8 +130,9 @@ const PH=[['noir','Sous-sol, résine noire brillante'],['piscine','Bassin, motif
 const TALL={bassin:1,bois:1,escalier:1,miroir:1,pont:1,bleu:1,fourgon:1};
 const sp=$('#sp');sp.innerHTML=PH.map(([f,t],i)=>`<button aria-label="Agrandir : ${t}" data-i="${i}"><img src="img/${f}.jpg" alt="${t}"><i></i></button>`).join('');
 const cards=$$('button',sp),cp=$('#cp');let R=0,step=0,gp=0;
-const gsize=()=>{const W=innerWidth,H=innerHeight,m=W<760;R=m?W*.6:Math.min(W*.42,760);step=H*(m?.17:.21);cards.forEach((c,i)=>{const t=TALL[PH[i][0]],w=m?(t?W*.5:W*.74):(t?Math.min(W*.25,430):Math.min(W*.4,680));c.style.setProperty('--cw',w+'px');c.style.setProperty('--ch',w*(t?1.28:.68)+'px')});spin(gp)};
-const spin=p=>{gp=p;if(calm)return;const n=cards.length,f=mix(-2.4,n+1.2,p);let best=0,bz=-9;cards.forEach((c,i)=>{const a=(i-f)*54*Math.PI/180,z=Math.cos(a),y=(i-f)*step;c.style.transform=`translate3d(${Math.sin(a)*R}px,${y}px,${z*R-R*.55}px) rotateY(${a*180/Math.PI}deg)`;const vis=Math.abs(y)<innerHeight*1.2;c.style.visibility=vis?'':'hidden';c.lastChild.style.opacity=clamp(.42-z*.5,0,.82);c.style.pointerEvents=z>.2?'':'none';const q=z-Math.abs(y)/innerHeight*1.6;if(q>bz){bz=q;best=i}});
+const gt=$('#realisations h2'),semer=scenes.find(s=>s.o.word==='Semer');let gw=0;
+const gsize=()=>{if(!calm){gt.style.fontSize=semer.fs+'px';gw=gt.offsetWidth}const W=innerWidth,H=innerHeight,m=W<760;R=m?W*.6:Math.min(W*.42,760);step=H*(m?.17:.21);cards.forEach((c,i)=>{const t=TALL[PH[i][0]],w=m?(t?W*.5:W*.74):(t?Math.min(W*.25,430):Math.min(W*.4,680));c.style.setProperty('--cw',w+'px');c.style.setProperty('--ch',w*(t?1.28:.68)+'px')});spin(gp)};
+const spin=p=>{gp=p;if(calm)return;const pad=innerWidth*.04;gt.style.transform=`translate3d(${mix(pad,innerWidth-gw-pad,clamp((p-.08)/.84))}px,-50%,0)`;const n=cards.length,f=mix(-2.4,n+1.2,p);let best=0,bz=-9;cards.forEach((c,i)=>{const a=(i-f)*54*Math.PI/180,z=Math.cos(a),y=(i-f)*step;c.style.transform=`translate3d(${Math.sin(a)*R}px,${y}px,${z*R-R*.55}px) rotateY(${a*180/Math.PI}deg)`;const vis=Math.abs(y)<innerHeight*1.2;c.style.visibility=vis?'':'hidden';c.lastChild.style.opacity=clamp(.42-z*.5,0,.82);c.style.pointerEvents=z>.2?'':'none';const q=z-Math.abs(y)/innerHeight*1.6;if(q>bz){bz=q;best=i}});
  cp.textContent=f>-1&&f<n?PH[best][1]:'';sp.style.transform=`rotateX(${mix(7,-7,p)}deg)`};
 const dlg=$('#dlg');cards.forEach(c=>c.onclick=()=>{const[f,t]=PH[c.dataset.i];$('img',dlg).src=`img/${f}.jpg`;$('img',dlg).alt=t;$('span',dlg).textContent=t;dlg.showModal()});$('button',dlg).onclick=()=>dlg.close();dlg.onclick=e=>e.target===dlg&&dlg.close();
 gsize();
@@ -172,7 +173,6 @@ else{
  const root=document.documentElement;
  $$('.scene').forEach((n,i)=>{const s=scenes[i+1],o={p:0};gsap.to(o,{p:1,ease:'none',onUpdate:()=>s.draw(o.p),scrollTrigger:{trigger:n,start:'top 35%',end:'bottom bottom',scrub:.5}})});
  const o={p:0};gsap.to(o,{p:1,ease:'none',onUpdate:()=>spin(o.p),scrollTrigger:{trigger:'#realisations',start:'top top',end:'bottom bottom',scrub:.7}});
- gsap.fromTo('#realisations h2',{letterSpacing:'.12em',fontWeight:200},{letterSpacing:'-.055em',fontWeight:600,ease:'none',scrollTrigger:{trigger:'#realisations',start:'top bottom',end:'25% top',scrub:true}});
  lays.forEach((l,i)=>i<lays.length-1&&gsap.to(l,{scale:.9+i*.012,ease:'none',scrollTrigger:{trigger:lays[i+1],start:'top bottom',end:'top 15%',scrub:true}}));
  $$('.ph img,.sal img').forEach(m=>gsap.fromTo(m,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:m.parentNode,start:'top bottom',end:'bottom top',scrub:true}}));
  gsap.utils.toArray('#secteurs li').forEach((l,i)=>gsap.fromTo(l,{fontWeight:200,opacity:.35},{fontWeight:600,opacity:1,ease:'none',scrollTrigger:{trigger:l,start:'top 92%',end:'top 48%',scrub:true}}));
@@ -185,5 +185,5 @@ else{
 }
 let rw=innerWidth,rt;const redo=()=>{scenes.forEach(s=>s.n.isConnected&&s.size());paintAll();gsize()};
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;redo()},150)});
-document.fonts?.ready.then(()=>{scenes.forEach(s=>s.n.isConnected&&s.size());window.ScrollTrigger?.refresh()});
+document.fonts?.ready.then(()=>{scenes.forEach(s=>s.n.isConnected&&s.size());gsize();window.ScrollTrigger?.refresh()});
 }
