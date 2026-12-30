@@ -147,17 +147,17 @@ $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboa
 const FORM_URL='';
 const MAIL='info@sols-soluxions-sa.ch',form=$('#devis'),out=$('#out');
 const bar=$('#bar'),roller=new Man($('svg',bar),'roll'),bp={v:0};
-const KEYS=['Nom','Contact','Message'],fd=()=>new FormData(form),done=()=>KEYS.filter(k=>(fd().get(k)||'').trim()).length/KEYS.length;
+const KEYS=['Nom','email','Téléphone','Message'],fd=()=>new FormData(form),done=()=>KEYS.filter(k=>(fd().get(k)||'').trim()).length/KEYS.length;
 const bdraw=joy=>{const W=bar.clientWidth,k=88/306,x=mix(-6,W-86,bp.v);roller.walk(-x/k,joy===true||bp.v>.99);$('svg',bar).style.transform=`translateX(${x}px) scaleX(-1)`;$('b',bar).style.transform=`scaleX(${bp.v?clamp((x+46*k)/W+(bp.v>.99?.4:0)):0})`};
 const bgo=()=>{const v=done();calm?(bp.v=v,bdraw()):gsap.to(bp,{v,duration:.9,ease:'power2.inOut',overwrite:true,onUpdate:bdraw})};
 const store={get:()=>{try{return JSON.parse(sessionStorage.getItem('sols-devis'))||{}}catch{return{}}},set:v=>{try{v?sessionStorage.setItem('sols-devis',JSON.stringify(v)):sessionStorage.removeItem('sols-devis')}catch{}}};
 const old=store.get();for(const f of form.elements)if(f.name&&old[f.name])f.value=old[f.name];
 form.addEventListener('input',e=>{store.set(Object.fromEntries(fd()));bgo();if(e.target.getAttribute('aria-invalid'))check(e.target)});bdraw();bgo();
-const ERR={'f-nom':'Indiquez votre nom.','f-mail':'Indiquez un e-mail ou un numéro de téléphone complet.','f-msg':'Décrivez votre projet en quelques mots.'};
-const check=f=>{const v=f.value.trim(),ok=f.id==='f-mail'?/^\S+@\S+\.\S+$/.test(v)||v.replace(/\D/g,'').length>8:v!=='';ok?f.removeAttribute('aria-invalid'):f.setAttribute('aria-invalid','true');const e=$('#e-'+f.id.slice(2));if(e)e.textContent=ok?'':ERR[f.id];return ok};
+const ERR={'f-nom':'Indiquez votre nom.','f-mail':'Indiquez un e-mail valide, par exemple nom@exemple.ch.','f-tel':'Indiquez un numéro de téléphone complet.','f-msg':'Décrivez votre projet en quelques mots.'};
+const check=f=>{const v=f.value.trim(),ok=f.id==='f-mail'?/^\S+@\S+\.\S+$/.test(v):f.id==='f-tel'?v.replace(/\D/g,'').length>8:v!=='';ok?f.removeAttribute('aria-invalid'):f.setAttribute('aria-invalid','true');const e=$('#e-'+f.id.slice(2));if(e)e.textContent=ok?'':ERR[f.id];return ok};
 form.onsubmit=async e=>{e.preventDefault();const bad=$$('[required]',form).filter(f=>!check(f));if(bad.length)return bad[0].focus();
  const d=fd(),go=$('.go',form);if(d.get('_gotcha'))return;d.delete('_gotcha');
- const txt=[...d].filter(([,v])=>v.trim()).map(([k,v])=>k+' : '+v.trim()).join('\n');
+ const txt=[...d].filter(([,v])=>v.trim()).map(([k,v])=>(k==='email'?'E-mail':k)+' : '+v.trim()).join('\n');
  const say=(t,copy)=>{out.hidden=false;out.replaceChildren(Object.assign(document.createElement('p'),{textContent:t}));if(copy){const b=Object.assign(document.createElement('button'),{type:'button',className:'btn',textContent:'Copier le message'});b.onclick=async()=>{try{await navigator.clipboard.writeText(txt);b.textContent='Message copié'}catch{b.textContent='Sélectionnez le texte pour le copier'}};out.append(Object.assign(document.createElement('pre'),{textContent:txt}),b)}};
  if(!FORM_URL){say(`Votre message est prêt. Il doit s’ouvrir dans votre messagerie : il reste à l’envoyer. Sinon, copiez-le et envoyez-le à ${MAIL}.`,1);location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Demande de devis, '+d.get('Nom'))}&body=${encodeURIComponent(txt)}`;return}
  go.disabled=true;go.textContent='Envoi en cours';

@@ -124,11 +124,11 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;color:#fff}
 #contact .g>div{position:sticky;top:110px}#contact .tel{display:block;font:600 clamp(36px,4.4vw,76px)/1 Inter,Helvetica,sans-serif;letter-spacing:-.047em;text-decoration:none;margin-top:34px;white-space:nowrap}
 #contact .m{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;font-size:19px;font-weight:600}#contact .m .btn{background:#000;color:#fff}
 #contact svg.j{width:100%;max-width:300px;margin-top:40px;overflow:visible;display:block}
-form{--ln:var(--ink);--sk:var(--bg);background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+form{--ln:var(--ink);--sk:var(--bg);background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}form>*{grid-column:1/-1}form .h{grid-column:auto}@media(max-width:600px){form .h{grid-column:1/-1}}
 form label{font-weight:600;font-size:17px}
-form input,textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 22px Inter,Helvetica,sans-serif}
-form :is(input,textarea):focus{outline:0;border-color:var(--o);box-shadow:0 2px 0 var(--o)}textarea{resize:vertical;min-height:110px}
-form .er{color:#c22;font-size:15px;font-weight:600;margin-top:6px}form .er:empty{display:none}form [aria-invalid=true]{border-color:#c22}
+form input,textarea{display:block;width:100%;min-height:56px;margin-top:8px;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);font:500 18px/1.4 Inter,Helvetica,sans-serif;transition:border-color .2s,box-shadow .2s}
+form :is(input,textarea):focus{outline:0;border-color:var(--o);box-shadow:0 0 0 3px #ff6b0040}textarea{resize:vertical;min-height:110px}
+form .er{color:#c22;font-size:15px;font-weight:600;margin-top:6px}form .er:empty{display:none}form [aria-invalid=true]:not(:focus){border-color:#c22}
 .hp{position:absolute;left:-9999px}
 #bar{position:relative;height:100px}#bar i{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:9px;background:var(--g);overflow:hidden}#bar b{position:absolute;inset:0;background:var(--o);transform-origin:0 0;transform:scaleX(0)}
 #bar svg{position:absolute;left:0;bottom:10px;height:88px;width:86px;overflow:visible}
@@ -139,7 +139,8 @@ form .go{min-height:60px;font-size:18px;justify-content:center;width:100%}
 <section id="contact" data-nav="lt" data-o="1"><div class="in"><div class="g"><div><h2>Parlons de votre sol</h2><a class="tel" href="tel:+41798566000">+41 79 856 60 00</a><div class="m"><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a><button class="btn" id="copy">Copier l’adresse</button></div><svg class="j" data-pose="jump"></svg></div>
 <form id="devis" novalidate>
 <div><label for="f-nom">Votre nom</label><input id="f-nom" name="Nom" autocomplete="name" required aria-describedby="e-nom"><p class="er" id="e-nom"></p></div>
-<div><label for="f-mail">E-mail ou téléphone</label><input id="f-mail" name="Contact" autocomplete="email" required aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
+<div class="h"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
+<div class="h"><label for="f-tel">Téléphone</label><input id="f-tel" name="Téléphone" type="tel" autocomplete="tel" required aria-describedby="e-tel"><p class="er" id="e-tel"></p></div>
 <div><label for="f-msg">Votre projet</label><textarea id="f-msg" name="Message" rows="3" required aria-describedby="e-msg"></textarea><p class="er" id="e-msg"></p></div>
 <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div id="bar" aria-hidden="true"><i><b></b></i><svg></svg></div>
