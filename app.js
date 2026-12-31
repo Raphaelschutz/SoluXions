@@ -113,18 +113,23 @@ const LAY=[['Quartz coloré','Des sables de quartz de plusieurs teintes, mélang
 ['Époxy uni','Plus granuleux que l’autolissant, avec une adhérence réglable et la même résistance aux chocs. Teinte RAL ou NCS au choix.','2 à 4 mm, trafic léger à lourd','uni'],
 ['Antistatique','Une couche conductrice et des tresses métalliques reliées à la terre évitent l’accumulation d’électricité statique.','Protection des équipements','esd'],
 ['Filmogène','Un vernis en pellicule continue, posé en finition sur la résine. Lisse, coloré et sans poussière.','Finition anti-poussière','film']];
-$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><canvas aria-hidden="true"></canvas><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b>${l[3]==='auto'?`<div class="ral" role="group" aria-label="Essayer une teinte">${RAL.map((r,k)=>`<button style="background:${r[0]}" aria-label="${r[1]}" aria-pressed="${k===3}" data-c="${r[0]}"></button>`).join('')}</div>`:''}</div></article>`).join('');
-const gloss=(x,w,h,k=1)=>{for(let i=0;i<5;i++){const a=w*(.12+i*.2),g=x.createLinearGradient(a-70,0,a+70,0);g.addColorStop(0,'#fff0');g.addColorStop(.5,`rgba(255,255,255,${.34*k})`);g.addColorStop(1,'#fff0');x.fillStyle=g;x.beginPath();x.moveTo(a-26,0);x.lineTo(a+26,0);x.bezierCurveTo(a+60,h*.4,a+10,h*.6,a+80,h);x.lineTo(a-60,h);x.bezierCurveTo(a-20,h*.6,a-50,h*.4,a-26,0);x.fill()}};
+$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><img src="img/sol-${l[3]}.jpg" alt="Sol ${l[0].toLowerCase()}, vu de près"><canvas aria-hidden="true"></canvas><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b>${l[3]==='auto'?`<div class="ral" role="group" aria-label="Essayer une teinte">${RAL.map((r,k)=>`<button style="background:${r[0]}" aria-label="${r[1]}" aria-pressed="false" data-c="${r[0]}"></button>`).join('')}</div>`:''}</div></article>`).join('');
 let autoC=RAL[3][0];
-const paint=(c,k)=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),A=w*h/1e6;seed=11;const bg=f=>{x.fillStyle=f;x.fillRect(0,0,w,h)};
- if(k==='quartz'){bg('#4b4f52');for(let i=0;i<120000*A;i++){x.fillStyle=['#d9dcdb','#8f9493','#1b1c1d','#fff','#ff6b00','#5f6467'][i%23===0?4:(rnd()*4|0)+(rnd()>.8?2:0)&3];const s=1.5+rnd()*2.6;x.fillRect(rnd()*w,rnd()*h,s,s)}}
- if(k==='flk'){bg('#d9dcdb');chips(x,Math.max(w,h),4200*Math.max(w,h)**2/1e6*.7,['#fff','#ff6b00','#111','#8f9493','#bfc3c2','#5a5e60'],12)}
- if(k==='auto'){bg(autoC);gloss(x,w,h,.9)}
- if(k==='uni'){bg('#8d9294');for(let i=0;i<60000*A;i++){const a=rnd()*w,b=rnd()*h;x.fillStyle='#ffffff30';x.fillRect(a,b,2.4,1.6);x.fillStyle='#00000030';x.fillRect(a+1,b+2,2.4,1.6)}}
- if(k==='esd'){bg('#1c1d1f');grain(x,Math.max(w,h),9000,['#2a2c2e','#101112'],3);x.strokeStyle='#d07a3a';for(const o of[0,1])for(let i=0;i<9;i++){x.lineWidth=7;x.setLineDash([9,3]);x.beginPath();o?(x.moveTo(0,h*i/5+h*.1),x.lineTo(w,h*i/5+h*.1)):(x.moveTo(w*i/7+w*.05,0),x.lineTo(w*i/7+w*.05,h));x.stroke()}x.setLineDash([])}
- if(k==='film'){bg('#eceeed');const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#fff');g.addColorStop(.5,'#cfd3d2');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,0,w,h);gloss(x,w,h,2.4)}};
-const lays=$$('.lay'),paintAll=()=>lays.forEach((l,i)=>paint($('canvas',l),LAY[i][3]));paintAll();
-$$('.ral button').forEach(b=>b.onclick=()=>{autoC=b.dataset.c;$$('.ral button').forEach(q=>q.setAttribute('aria-pressed',q===b));paint($('canvas',lays[2]),'auto')});
+// teinte choisie + reflets de la vraie photo
+const paint=c=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),im=$('img',c.parentNode),k=Math.max(w,h);x.fillStyle=autoC;x.fillRect(0,0,w,h);if(im.naturalWidth){x.globalCompositeOperation='screen';x.globalAlpha=.75;x.drawImage(im,(w-k)/2,(h-k)/2,k,k)}};
+const lays=$$('.lay'),paintAll=()=>lays[2].classList.contains('peint')&&paint($('canvas',lays[2]));
+$$('.ral button').forEach(b=>b.onclick=()=>{autoC=b.dataset.c;$$('.ral button').forEach(q=>q.setAttribute('aria-pressed',q===b));lays[2].classList.add('peint');paint($('canvas',lays[2]))});
+
+/* ---------- Liste des sols : clic = voir le sol, survol = petite photo ---------- */
+const noms=$('#noms');noms.innerHTML=LAY.map((l,i)=>`<li><button type="button" data-i="${i}"><img src="img/mini-${l[3]}.jpg" alt="">${l[0]}</button></li>`).join('');
+const nb=$$('button',noms),mini=$('#mini');let ncur=-1;
+const nset=i=>{if(i===ncur)return;ncur=i;nb.forEach((b,k)=>b.setAttribute('aria-current',k===i));if(noms.scrollWidth>noms.clientWidth)noms.scrollTo({left:nb[i].parentNode.offsetLeft-noms.clientWidth/2+nb[i].offsetWidth/2,behavior:calm?'auto':'smooth'})};nset(0);
+const nscroll=()=>{let k=0;lays.forEach((l,i)=>{if(l.getBoundingClientRect().top<innerHeight*.5)k=i});nset(k)};addEventListener('scroll',nscroll,{passive:true});
+nb.forEach((b,i)=>{b.onclick=()=>{mini.style.visibility='hidden';const c=getComputedStyle(lays[i]),y=$('#lays').getBoundingClientRect().top+scrollY+i*(lays[i].offsetHeight+parseFloat(c.marginTop))+parseFloat(c.marginTop)-parseFloat(c.top);scrollTo({top:y+2,behavior:calm?'auto':'smooth'})};
+ if(!matchMedia('(hover:hover)').matches)return;
+ const show=(x,y)=>{if(innerWidth<=900)return;$('img',mini).src=`img/mini-${LAY[i][3]}.jpg`;mini.style.visibility='visible';if(calm)mini.style.transform=`translate(${x}px,${y}px)`;else{gsap.set(mini,{x,y});gsap.fromTo(mini,{clipPath:'inset(100% 0 0 0 round 18px)',rotation:-8},{clipPath:'inset(0% 0 0 0 round 18px)',rotation:0,duration:.4,ease:'power3.out',overwrite:'auto'})}},hide=()=>mini.style.visibility='hidden';
+ b.onpointerenter=e=>show(e.clientX,e.clientY);b.onpointermove=e=>calm?mini.style.transform=`translate(${e.clientX}px,${e.clientY}px)`:gsap.to(mini,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3.out'});b.onpointerleave=hide;
+ b.onfocus=()=>{if(b.matches(':focus-visible')){const q=b.getBoundingClientRect();show(q.right-60,q.top+q.height/2)}};b.onblur=hide});
 
 /* ---------- Galerie en spirale ---------- */
 const PH=[['noir','Sous-sol, résine noire brillante'],['piscine','Bassin, motif feuilles de palmier'],['couloir','Couloir technique en deux teintes'],['bassin','Bassin turquoise avec monogramme'],['parking','Parking, résine grise'],['bois','Coursive, effet pont en bois'],['escalier','Escalier en granulat gris et noir'],['miroir','Local technique, gris miroir'],['quartz','Granulat gris vu de près'],['pont','Lignes blanches sur effet bois'],['bleu','Couloir bleu nuit avec plinthes'],['halle','Grande surface en gris satiné'],['fourgon','Plancher de fourgon'],['echantillons','Échantillons de teintes bleues']];
