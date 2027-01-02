@@ -43,8 +43,8 @@ nav .btn{white-space:nowrap;padding:0 22px;min-height:46px}
 #menu .btn{background:#000;color:#fff;margin-top:26px;min-height:58px;font-size:18px;align-self:flex-start}
 #menu .b{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:20px}#menu .b a{display:block;white-space:nowrap;font-weight:600;font-size:16px;padding:6px 0}#menu svg{width:min(34vw,26svh,250px);height:auto;flex:none;overflow:visible}
 </style>
-<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="#revetements">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="t" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a><button id="bg" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></nav>
-<div id="menu"><a class="l" href="#preparation">Préparation</a><a class="l" href="#revetements">Revêtements</a><a class="l" href="#realisations">Réalisations</a><a class="l" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a><div class="b"><div><a href="tel:+41798566000">+41 79 856 60 00</a><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a></div><svg data-pose="jump"></svg></div></div>
+<nav><a class="lg" href="#haut" aria-label="Sols SoluXions, accueil"><img src="img/logo.png" alt=""></a><a class="t" href="#preparation">Préparation</a><a class="t" href="revetements/index.html">Revêtements</a><a class="t" href="#realisations">Réalisations</a><a class="t" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a><button id="bg" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button></nav>
+<div id="menu"><a class="l" href="#preparation">Préparation</a><a class="l" href="revetements/index.html">Revêtements</a><a class="l" href="#realisations">Réalisations</a><a class="l" href="#plan">Nous trouver</a><a class="btn" href="#devis">Demander un devis</a><div class="b"><div><a href="tel:+41798566000">+41 79 856 60 00</a><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a></div><svg data-pose="jump"></svg></div></div>
 
 <style>
 #haut{height:100vh;height:100svh;min-height:min(560px,100svh);overflow:hidden;color:#fff;background:#000}
@@ -84,7 +84,8 @@ h1{font-size:clamp(56px,min(15vw,27vh),270px);line-height:.88}
 <style>
 #revetements{background:var(--o)}#revetements .in{padding-bottom:7vh}#revetements h2{margin-bottom:26px}
 .sols{display:grid;grid-template-columns:minmax(230px,.4fr) minmax(0,1fr);gap:0 4vw;margin-top:clamp(20px,3vw,44px)}
-#noms{position:sticky;top:calc(94px + 4vh);align-self:start;list-style:none;padding:0;margin:4vh 0 0}
+#noms{list-style:none;padding:0;margin:0}.liste{position:sticky;top:calc(94px + 4vh);align-self:start;margin-top:4vh}.ind{font-weight:600;font-size:18px;line-height:1.35;margin-bottom:10px}
+#noms .fl,.voir .fl{fill:none;stroke:currentColor;stroke-width:3;flex:none;transition:transform .3s}#noms .fl{width:.62em;margin-left:auto}.voir .fl{width:18px;margin-left:8px}#noms a:hover .fl,.lay:hover .voir .fl{transform:translate(4px,-4px)}.lay{cursor:pointer}
 #noms a{display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(48px,8.4vh,78px);padding:0;border:0;border-bottom:2px solid #000;background:none;color:#000;text-align:left;cursor:pointer;font:300 clamp(24px,2.7vw,46px)/1.05 Inter,Helvetica,sans-serif;letter-spacing:-.04em;transition:font-weight .35s,padding .35s}
 #noms a::before{content:"";flex:none;width:0;height:.5em;border-radius:3px;background:#000;margin-right:-14px;transition:width .35s,margin .35s}
 #noms a:hover{font-weight:500}#noms [aria-current=true]{font-weight:600}#noms [aria-current=true]::before{width:.5em;margin-right:0}
@@ -92,14 +93,18 @@ h1{font-size:clamp(56px,min(15vw,27vh),270px);line-height:.88}
 #mini{position:fixed;left:0;top:0;z-index:46;width:104px;height:104px;margin:-52px 0 0 20px;border-radius:12px;border:3px solid #fff;overflow:hidden;pointer-events:none;visibility:hidden;background:#000}#mini img{width:100%;height:100%;object-fit:cover}
 .lay{position:sticky;top:calc(94px + var(--i)*10px);margin-top:4vh;height:76vh;min-height:min(470px,calc(100vh - 112px));border-radius:26px;overflow:hidden;color:#fff;background:#222;transform-origin:50% 0}
 .lay>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.sols{display:block}#noms{display:flex;gap:8px;overflow-x:auto;top:88px;z-index:5;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:var(--o);scrollbar-width:none}#noms::-webkit-scrollbar{display:none}#noms li{flex:none}
+@media(max-width:900px){.sols{display:block}.liste{display:contents}#noms .fl{display:none}#noms{position:sticky;display:flex;gap:8px;overflow-x:auto;top:88px;z-index:5;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:var(--o);scrollbar-width:none}#noms::-webkit-scrollbar{display:none}#noms li{flex:none}
 #noms a{width:auto;min-height:48px;gap:9px;padding:0 16px 0 6px;border:2px solid #000;border-radius:99px;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .3s,color .3s}#noms a::before{display:none}#noms img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover}#noms [aria-current=true]{background:#000;color:#fff}
 .lay{top:calc(158px + var(--i)*7px);height:calc(100svh - 226px);min-height:min(400px,calc(100vh - 170px))}}
 .lay .tx{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(500px,calc(100% - 24px));background:#000;border-radius:16px;padding:clamp(20px,2.4vw,34px)}
 .lay h3{font-size:clamp(34px,4.6vw,72px)}.lay p{margin-top:14px}.lay b{display:block;margin-top:14px;color:var(--o)}
+.lay canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.lay.peint canvas{opacity:1}.lay.peint{box-shadow:0 0 0 3px #000}
+.ral{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ral button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer}.ral button[aria-pressed=true]{outline:3px solid var(--o);outline-offset:3px}
+.lay .ral{position:relative;z-index:2;margin-top:10px}.lay .tap{font-weight:600;font-size:16px;margin-top:18px}
+.ral button{transition:transform .25s}.ral button:hover{transform:scale(1.14)}
 #noms a{text-decoration:none}.lay .voir{margin-top:20px}.lay .voir::after{content:"";position:absolute;inset:-150vmax}
 </style>
-<section id="revetements" data-nav="lt" data-o="1"><div class="in"><h2>Six finitions, une surface sans joint</h2><p>Ce sont des systèmes types. Ils s’adaptent au sol existant et au résultat souhaité.</p><div class="sols"><ul id="noms"></ul><div id="lays"></div></div></div></section>
+<section id="revetements" data-nav="lt" data-o="1"><div class="in"><h2>Six finitions, une surface sans joint</h2><p>Ce sont des systèmes types. Ils s’adaptent au sol existant et au résultat souhaité.</p><div class="sols"><div class="liste"><p class="ind">Cliquez sur un sol pour ouvrir sa fiche.</p><ul id="noms"></ul></div><div id="lays"></div></div></div></section>
 <div id="mini" aria-hidden="true"><img alt=""></div>
 
 <section class="scene" data-nav="lt" data-o="1"><div class="pin"><div class="stage" style="--ln:#000;--sk:#fff" data-word="Semer" data-tool="flakes" data-wall="#ff6b00" data-ghost="#f05f00" data-ink="#fff" data-from="orange" data-to="flakes"></div><p class="cap">Les flocons de vinyle se sèment à la volée dans la résine fraîche.</p></div></section>

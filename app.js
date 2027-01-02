@@ -106,18 +106,23 @@ class Scene{
 const intro=$('#intro'),scenes=$$('.stage').map(n=>new Scene(n)),sc0=scenes[0];
 
 /* ---------- Finitions ---------- */
+const RAL=[['#ff6b00','Orange'],['#2f6fb0','Bleu'],['#c5c7c4','Gris clair'],['#0e0e10','Noir'],['#a63a2b','Rouge oxyde'],['#d9c08a','Beige']];
 const LAY=[['Quartz coloré','Des sables de quartz de plusieurs teintes, mélangés pour créer la couleur. Le toucher est rugueux et antidérapant.','Sols industriels décoratifs','quartz','sable-de-quartz-colore'],
 ['Flakes','Une résine époxy parsemée de flocons de vinyle : solide, multicolore, antidérapante et facile à nettoyer.','Locaux où l’hygiène compte','flk','flakes'],
 ['Autolissant','Une surface lisse teintée dans la masse, qui masque les inégalités. En époxy pour la dureté, en polyuréthane pour la souplesse et la tenue aux UV.','2 à 5 mm d’épaisseur','auto','epoxy-auto-lissant-ou-pu'],
 ['Époxy uni','Plus granuleux que l’autolissant, avec une adhérence réglable et la même résistance aux chocs. Teinte RAL ou NCS au choix.','2 à 4 mm, trafic léger à lourd','uni','revetement-epoxy-uni-ral-ncs-a-choix'],
 ['Antistatique','Une couche conductrice et des tresses métalliques reliées à la terre évitent l’accumulation d’électricité statique.','Protection des équipements','esd','revetements-de-sol-antistatique'],
 ['Filmogène','Un vernis en pellicule continue, posé sur le béton. Lisse, coloré et sans poussière.','Finition anti-poussière','film','revetements-filmogenes-en-resine']];
-$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><img src="img/sol-${l[3]}.jpg" alt="Sol ${l[0].toLowerCase()}, vu de près"><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b><a class="btn voir" href="revetements/${l[4]}/index.html" aria-label="Voir la fiche ${l[0]}">Voir la fiche</a></div></article>`).join('');
-const fiche=l=>`revetements/${l[4]}/index.html`;
-const lays=$$('.lay');
+const fiche=l=>`revetements/${l[4]}/index.html`,FL='<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5H19V16"/></svg>';
+$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><img src="img/sol-${l[3]}.jpg" alt="Sol ${l[0].toLowerCase()}, vu de près"><canvas aria-hidden="true"></canvas><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b>${l[3]==='auto'?`<p class="tap">Cliquez sur une couleur pour changer le sol</p><div class="ral" role="group" aria-label="Essayer une teinte">${RAL.map((r,k)=>`<button style="background:${r[0]}" aria-label="${r[1]}" aria-pressed="false" data-c="${r[0]}"></button>`).join('')}</div>`:''}<a class="btn voir" href="revetements/${l[4]}/index.html" aria-label="Voir la fiche ${l[0]}">Voir la fiche${FL}</a></div></article>`).join('');
+let autoC=RAL[3][0];
+// teinte choisie + reflets de la vraie photo
+const paint=c=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),im=$('img',c.parentNode),k=Math.max(w,h);x.fillStyle=autoC;x.fillRect(0,0,w,h);if(im.naturalWidth){x.globalCompositeOperation='screen';x.globalAlpha=.75;x.drawImage(im,(w-k)/2,(h-k)/2,k,k)}};
+const lays=$$('.lay'),paintAll=()=>lays[2].classList.contains('peint')&&paint($('canvas',lays[2]));
+$$('.ral button').forEach(b=>b.onclick=()=>{autoC=b.dataset.c;$$('.ral button').forEach(q=>q.setAttribute('aria-pressed',q===b));lays[2].classList.add('peint');paint($('canvas',lays[2]))});
 
 /* ---------- Liste des sols : clic = fiche du revêtement, survol = petite photo ---------- */
-const noms=$('#noms');noms.innerHTML=LAY.map((l,i)=>`<li><a href="${fiche(l)}"><img src="img/mini-${l[3]}.jpg" alt="">${l[0]}</a></li>`).join('');
+const noms=$('#noms');noms.innerHTML=LAY.map((l,i)=>`<li><a href="${fiche(l)}"><img src="img/mini-${l[3]}.jpg" alt="">${l[0]}${FL}</a></li>`).join('');
 const nb=$$('a',noms),mini=$('#mini');let ncur=-1;
 const nset=i=>{if(i===ncur)return;ncur=i;nb.forEach((b,k)=>b.setAttribute('aria-current',k===i));if(noms.scrollWidth>noms.clientWidth)noms.scrollTo({left:nb[i].parentNode.offsetLeft-noms.clientWidth/2+nb[i].offsetWidth/2,behavior:calm?'auto':'smooth'})};nset(0);
 const nscroll=()=>{let k=0;lays.forEach((l,i)=>{if(l.getBoundingClientRect().top<innerHeight*.5)k=i});nset(k)};addEventListener('scroll',nscroll,{passive:true});
@@ -216,7 +221,7 @@ else{
  const end=()=>{if(over)return;over=true;tl.kill();body.style.overflow='';gsap.to(intro,{yPercent:-100,duration:.9,ease:'power4.inOut',onComplete:()=>intro.remove()});gsap.from('h1 i',{yPercent:110,duration:1.1,stagger:.12,delay:.45,ease:'power4.out'})};
  const tl=gsap.timeline({onComplete:end});if(location.hash||scrollY>50)intro.remove(),over=true,tl.kill();else{body.style.overflow='hidden';tl.to(q,{p:1,duration:4.2,ease:'none',onUpdate:()=>sc0.draw(q.p)}).to('#intro img',{opacity:1,duration:.35},3.9).fromTo('#intro img',{scale:.8},{scale:1,duration:.8,ease:'back.out(2)'},3.9).to({},{duration:.35});$('#skip').onclick=end;setTimeout(end,9000)}
 }
-let rw=innerWidth,rt;const redo=()=>{scenes.forEach(s=>s.n.isConnected&&s.size());gsize();bdraw()};
+let rw=innerWidth,rt;const redo=()=>{scenes.forEach(s=>s.n.isConnected&&s.size());paintAll();gsize();bdraw()};
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===rw&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;redo()},150)});
-document.fonts?.ready.then(()=>{scenes.forEach(s=>s.n.isConnected&&s.size());gsize();window.ScrollTrigger?.refresh()});
+document.fonts?.ready.then(()=>{scenes.forEach(s=>s.n.isConnected&&s.size());paintAll();gsize();window.ScrollTrigger?.refresh()});
 }

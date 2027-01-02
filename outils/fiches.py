@@ -36,6 +36,7 @@ dict(s='revetements-filmogenes-en-resine',n='Filmogène',k='film',p='rouler',
  a=[('Anti-poussière',''),('Rapide à appliquer',''),('Pratique','Les couleurs délimitent les espaces de travail.'),('Sans fermer les locaux','L’application est possible même s’ils sont occupés.')],
  u=['Parkings','Entrepôts','Espaces logistiques','Chaînes de montage','Locaux techniques','Allées piétonnes'],
  c=[('beton','Préparation du support par ponçages répétés',''),('impreg','Première imprégnation',''),('impreg','Deuxième imprégnation',O),('impreg','Troisième imprégnation',O)])]
+SABLES=[('Blanc','#ece9e1',1),('Noir','#26262a',1),('Bleu','#3c62a8',0),('Vert','#5f8f63',0),('Jaune','#d9b152',0),('Rouge oxyde','#8e3b30',0),('Rouge brique','#b9593c',0)]
 H='../../index.html'
 for f in F:
     av=''.join(f'<li><b>{a}</b>{b}</li>' for a,b in f.get('a',[]))
@@ -43,6 +44,7 @@ for f in F:
     ou=''.join(f'<li>{u[0]}<p>{u[1]}</p></li>' if lo else f'<li>{u}</li>' for u in f['u'])
     et=''.join(f'<li data-c="{c}"><span>{t}{f"<small>{o[0].upper()+o[1:]}</small>" if o else ""}</span></li>' for c,t,o in f['c'])
     au=''.join(f'<li><a href="../{g["s"]}/index.html"><img src="../../img/mini-{g["k"]}.jpg" alt="" loading="lazy">{g["n"]}</a></li>' for g in F if g is not f)
+    me='' if f['k']!='quartz' else '<section id="melange"><div class="duo"><h2>Composez votre mélange</h2><div class="txt"><p>La couleur du sol vient du mélange des sables. Les teintes à l’écran sont indicatives.</p></div></div><canvas id="sable" role="img" aria-label="Aperçu du mélange de sables choisi" style="margin-top:36px"></canvas><p class="tap">Cliquez sur les couleurs pour les ajouter ou les enlever</p><div class="tei" role="group" aria-label="Sables de quartz">'+''.join(f'<button type="button" data-c="{c}" aria-pressed="{"true" if o else "false"}"><i style="background:{c}"></i>{n}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20"/><path class="v" d="M12 4V20"/></svg></button>' for n,c,o in SABLES)+'</div></section>'
     ep=f'<p class="ep"><span>Épaisseur</span>{f["e"]}</p>' if 'e' in f else ''
     html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>{f["n"]} : sol en résine | Sols SoluXions SA</title>
@@ -50,13 +52,13 @@ for f in F:
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap"><link rel="stylesheet" href="../fiche.css"></head>
 <body data-nom="{f["n"]}">
-<nav aria-label="Menu principal"><a class="lg" href="{H}#haut" aria-label="Sols SoluXions, accueil"><img src="../../img/logo.png" alt=""></a><a class="t" href="{H}#preparation">Préparation</a><a class="t" href="{H}#revetements">Revêtements</a><a class="t" href="{H}#realisations">Réalisations</a><a class="t" href="{H}#plan">Nous trouver</a><a class="btn" href="{H}#devis">Demander un devis</a></nav>
+<nav aria-label="Menu principal"><a class="lg" href="{H}#haut" aria-label="Sols SoluXions, accueil"><img src="../../img/logo.png" alt=""></a><a class="t" href="{H}#preparation">Préparation</a><a class="t" href="../index.html">Revêtements</a><a class="t" href="{H}#realisations">Réalisations</a><a class="t" href="{H}#plan">Nous trouver</a><a class="btn" href="{H}#devis">Demander un devis</a></nav>
 <main>
 <section id="pose"><h1>{f["n"]}</h1><p>{f["l"]}</p><div id="sol"><img src="../../img/sol-{f["k"]}.jpg" alt="Sol {f["n"].lower()}, vu de près"></div><bon-homme pose="{f["p"]}" manuel aria-hidden="true"></bon-homme></section>
 <section id="def"><div class="duo"><div><h2>Définition</h2>{ep}</div><div class="txt">{"".join(f"<p>{p}</p>" for p in f["d"])}{f'<ul class="av">{av}</ul>' if av else ""}</div></div></section>
-<section id="ou" class="noir"><h2>Où l’utiliser</h2><ul class="ou{" long" if lo else ""}">{ou}</ul></section>
+{me}<section id="ou" class="noir"><h2>Où l’utiliser</h2><ul class="ou{" long" if lo else ""}">{ou}</ul></section>
 <section id="couches"><div class="duo"><svg id="pile" role="img" aria-label="Dessin des couches du système, du support à la finition"></svg><div><h2>Les couches, de bas en haut</h2><ol class="etapes">{et}</ol></div></div></section>
-<section id="suite"><h2>Les autres revêtements</h2><ul>{au}</ul><div class="r"><a class="btn" href="{H}#devis">Demander un devis</a><a class="btn v" href="{H}#revetements">Retour aux revêtements</a></div></section>
+<section id="suite"><h2>Les autres revêtements</h2><ul>{au}</ul><div class="r"><a class="btn" href="{H}#devis">Demander un devis</a><a class="btn v" href="../index.html">Tous les revêtements</a></div></section>
 </main>
 <footer><span>Sols SoluXions SA, revêtements en résine</span><a href="tel:+41798566000">+41 79 856 60 00</a><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a></footer>
 <script src="../../bonhomme.js"></script><script src="../fiche.js"></script>
@@ -64,3 +66,22 @@ for f in F:
 '''
     a,b=html.split('<body',1);html=a+'<body'+b.replace(' : ','\u00a0: ').replace('« ','«\u00a0').replace(' »','\u00a0»')
     os.makedirs(f'{R}/{f["s"]}',exist_ok=True);open(f'{R}/{f["s"]}/index.html','w').write(html)
+
+# Page « Revêtements » : les six échantillons
+fl='<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M8 5H19V16"/></svg>'
+ech=''.join(f'<li><a href="{f["s"]}/index.html"><img src="../img/sol-{f["k"]}.jpg" alt=""><span class="et"><b>{f["n"]}</b><span class="de">{f["l"]}</span><span class="vo">Voir la fiche{fl}</span></span></a></li>' for f in F)
+html=f'''<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Revêtements de sol en résine | Sols SoluXions SA</title>
+<meta name="description" content="Quartz coloré, flakes, autolissant, époxy uni, antistatique et filmogène : six revêtements de sol en résine. Sols SoluXions SA, Cornaux (Neuchâtel).">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap"><link rel="stylesheet" href="fiche.css"></head>
+<body>
+<nav aria-label="Menu principal"><a class="lg" href="../index.html#haut" aria-label="Sols SoluXions, accueil"><img src="../img/logo.png" alt=""></a><a class="t" href="../index.html#preparation">Préparation</a><a class="t" href="index.html" aria-current="page">Revêtements</a><a class="t" href="../index.html#realisations">Réalisations</a><a class="t" href="../index.html#plan">Nous trouver</a><a class="btn" href="../index.html#devis">Demander un devis</a></nav>
+<main><section id="tous"><h1>Revêtements</h1><p>Cliquez sur un sol pour voir sa définition, ses utilisations et ses couches.</p>
+<div class="ech"><bon-homme pose="parler" aria-hidden="true"></bon-homme><ul>{ech}</ul></div></section>
+<section class="noir aide"><h2>Vous hésitez entre deux sols ?</h2><p>Décrivez votre local et son utilisation. Nous vous conseillons le système adapté.</p><a class="btn o" href="../index.html#devis">Demander un devis</a></section></main>
+<footer><span>Sols SoluXions SA, revêtements en résine</span><a href="tel:+41798566000">+41 79 856 60 00</a><a href="mailto:info@sols-soluxions-sa.ch">info@sols-soluxions-sa.ch</a></footer>
+<script src="../bonhomme.js"></script><script src="tous.js"></script>
+</body></html>
+'''
+open(f'{R}/index.html','w').write(html.replace('mogène : six','mogène\u00a0: six').replace('sols ?','sols\u00a0?'))
