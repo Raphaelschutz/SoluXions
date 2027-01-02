@@ -32,7 +32,6 @@ h1{font-size:min(13vw,27svh);line-height:.9;white-space:nowrap;margin-left:-.05e
 /* mélange de quartz */
 #melange{background:#fff;padding-top:0}#sable{width:100%;height:min(56vh,520px);border-radius:26px;display:block}
 .tei{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.tei button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border:2px solid #000;border-radius:99px;background:#fff;color:#000;font:600 16px Inter,Helvetica,sans-serif;cursor:pointer}.tei i{width:30px;height:30px;border-radius:50%;border:1px solid #0005}.tei [aria-pressed=true]{background:#000;color:#fff}
-.tap{font-weight:600;font-size:20px;letter-spacing:-.02em;margin-top:24px}.tap+.tei{margin-top:14px}.tei button{transition:transform .25s}.tei button:hover{transform:translateY(-3px)}.tei svg{width:16px;margin-left:2px;fill:none;stroke:currentColor;stroke-width:3.4}.tei [aria-pressed=true] .v{display:none}
 /* suite */
 #suite{background:var(--o)}#suite ul{margin:clamp(28px,4vw,60px) 0 clamp(36px,4vw,60px);border-top:2px solid #000}#suite li a{display:flex;align-items:center;gap:20px;border-bottom:2px solid #000;padding:12px 0;font-weight:300;font-size:clamp(28px,4vw,66px);line-height:1.05;letter-spacing:-.045em;text-decoration:none;transition:font-weight .35s,padding .35s}#suite li a:hover{font-weight:600;padding-left:16px}#suite img{width:clamp(56px,6vw,92px);aspect-ratio:1;object-fit:cover;border-radius:12px}
 #suite .r{display:flex;flex-wrap:wrap;gap:12px}.btn.v{background:none;color:#000;border:2px solid #000}.btn.v:hover{background:#0001}
