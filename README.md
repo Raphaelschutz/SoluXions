@@ -16,6 +16,8 @@ Puis ouvrir http://localhost:8000. Un double-clic sur `index.html` marche aussi,
 
 - `index.html` : textes, structure et styles
 - `app.js` : bonhomme, scènes au scroll (GSAP ScrollTrigger), galerie 3D
+- `revetements/` : une fiche par revêtement. Les textes se modifient dans `outils/fiches.py`, puis `python3 outils/fiches.py`. Les adresses sont les mêmes que sur l'ancien site.
+- `bonhomme.js` : le bonhomme des fiches
 - `img/` : logo, photos de chantier et images d'ambiance
 
 ## À faire avant la mise en ligne

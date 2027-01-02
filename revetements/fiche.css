@@ -1,0 +1,40 @@
+:root{color-scheme:light;--o:#ff6b00;--g:#d9dcdb;--pad:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth}
+body{background:#000;color:#000;font:500 18px/1.5 Inter,Helvetica,sans-serif;font-variation-settings:'opsz' 32;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:.95;letter-spacing:-.047em;text-wrap:balance}h2{font-size:clamp(42px,6.4vw,108px)}
+p{max-width:60ch}a{color:inherit}img{display:block;max-width:100%}ul,ol{list-style:none;padding:0}
+section{position:relative;padding:clamp(60px,8vw,130px) var(--pad)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:#000;color:#fff;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}.btn:hover{background:#333}
+:focus-visible{outline:3px solid #000;outline-offset:3px}.noir :focus-visible{outline-color:var(--o)}
+nav{position:fixed;z-index:20;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:28px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:7px 7px 7px 24px;border-radius:99px;border:2px solid #000;background:#fff}
+nav .lg{flex:none;width:176px;margin-right:14px}nav a{text-decoration:none;font-weight:600;font-size:16px}nav .t{padding:12px 0}nav .t:hover{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:6px}
+nav .btn{min-height:46px;padding:0 22px;background:var(--o);color:#000}nav .btn:hover{background:#ffa05c}
+@media(max-width:1120px){nav{gap:10px;padding-left:18px;width:calc(100vw - 2*var(--pad));max-width:560px;justify-content:space-between}nav .t{display:none}nav .lg{width:min(160px,38vw);margin:0}nav .btn{padding:0 18px}}
+/* accueil : le bonhomme pose le sol */
+#pose{height:100svh;min-height:580px;padding:clamp(108px,15svh,150px) var(--pad) 0;background:var(--o);overflow:hidden}
+h1{font-size:min(13vw,27svh);line-height:.9;white-space:nowrap;margin-left:-.05em}
+#pose p{margin-top:calc(.16 * min(13vw,27svh) + 10px);font-size:clamp(18px,1.6vw,24px);line-height:1.35;max-width:44ch;text-wrap:pretty}
+#sol{position:absolute;left:0;right:0;bottom:0;height:25svh;overflow:hidden;background:var(--g);border-top:3px solid #000}
+#sol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pose bon-homme{position:absolute;left:0;bottom:calc(25svh - .03*var(--m));width:var(--m);--m:min(31svh,46vw);will-change:transform}
+/* définition */
+#def{background:#fff}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 6vw;align-items:start}
+.txt p{font-size:clamp(19px,1.75vw,27px);line-height:1.4;letter-spacing:-.015em}.txt p+p{margin-top:1em}
+.ep{margin-top:28px;font-weight:600;font-size:clamp(24px,2.6vw,42px);line-height:1.05;letter-spacing:-.04em;color:#000}.ep span{display:block;font-weight:500;font-size:17px;letter-spacing:0;line-height:1.5}
+.av{margin-top:44px;border-top:2px solid #000}.av li{border-bottom:2px solid #000;padding:16px 0}.av b{display:block;font-weight:600;font-size:21px;letter-spacing:-.02em}
+/* utilisations */
+.noir{background:#000;color:#fff}.ou{columns:2;column-gap:6vw;margin-top:clamp(30px,5vw,80px)}.ou li{break-inside:avoid;border-top:2px solid #fff;padding:.28em 0 .34em;font-weight:600;font-size:clamp(26px,3.7vw,62px);line-height:1.05;letter-spacing:-.045em}
+.ou li p{font-weight:500;font-size:17px;line-height:1.5;letter-spacing:0;margin:10px 0 14px}.ou.long li{font-size:clamp(25px,2.5vw,40px)}
+/* couches */
+#couches{background:var(--g)}#pile{width:100%;height:auto;overflow:visible}#pile g{transition:transform .9s cubic-bezier(.6,0,.1,1),opacity .35s}#pile.choix g{opacity:.22}#pile.choix g.on{opacity:1}
+.etapes{counter-reset:e;margin-top:clamp(24px,3vw,44px);border-top:2px solid #000}.etapes li{counter-increment:e;display:flex;gap:18px;align-items:baseline;border-bottom:2px solid #000;padding:15px 0;font-weight:600;font-size:clamp(20px,1.8vw,28px);line-height:1.15;letter-spacing:-.03em}
+.etapes li::before{content:counter(e);flex:none;width:1.2em}.etapes small{display:block;font-weight:500;font-size:16px;letter-spacing:0;margin-top:3px}
+/* mélange de quartz */
+#melange{background:#fff;padding-top:0}#sable{width:100%;height:min(56vh,520px);border-radius:26px;display:block}
+.tei{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.tei button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border:2px solid #000;border-radius:99px;background:#fff;color:#000;font:600 16px Inter,Helvetica,sans-serif;cursor:pointer}.tei i{width:30px;height:30px;border-radius:50%;border:1px solid #0005}.tei [aria-pressed=true]{background:#000;color:#fff}
+/* suite */
+#suite{background:var(--o)}#suite ul{margin:clamp(28px,4vw,60px) 0 clamp(36px,4vw,60px);border-top:2px solid #000}#suite li a{display:flex;align-items:center;gap:20px;border-bottom:2px solid #000;padding:12px 0;font-weight:300;font-size:clamp(28px,4vw,66px);line-height:1.05;letter-spacing:-.045em;text-decoration:none;transition:font-weight .35s,padding .35s}#suite li a:hover{font-weight:600;padding-left:16px}#suite img{width:clamp(56px,6vw,92px);aspect-ratio:1;object-fit:cover;border-radius:12px}
+#suite .r{display:flex;flex-wrap:wrap;gap:12px}.btn.v{background:none;color:#000;border:2px solid #000}.btn.v:hover{background:#0001}
+footer{background:#000;color:#fff;padding:34px var(--pad);display:flex;flex-wrap:wrap;gap:8px 30px;font-size:16px}footer span{margin-right:auto}footer a{text-underline-offset:4px;padding:2px 0}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}.ou{columns:1}#pose,#sol{--s:0}#pose{height:88svh}#sol{height:24svh}#pose bon-homme{bottom:calc(24svh - .03*var(--m));--m:min(27svh,60vw)}h1{font-size:min(14vw,27svh)}footer span{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

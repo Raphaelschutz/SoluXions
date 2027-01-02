@@ -107,25 +107,26 @@ const intro=$('#intro'),scenes=$$('.stage').map(n=>new Scene(n)),sc0=scenes[0];
 
 /* ---------- Finitions ---------- */
 const RAL=[['#ff6b00','Orange'],['#2f6fb0','Bleu'],['#c5c7c4','Gris clair'],['#0e0e10','Noir'],['#a63a2b','Rouge oxyde'],['#d9c08a','Beige']];
-const LAY=[['Quartz coloré','Des sables de quartz de plusieurs teintes, mélangés pour créer la couleur. Le toucher est rugueux et antidérapant.','Sols industriels décoratifs','quartz'],
-['Flakes','Une résine époxy parsemée de flocons de vinyle : solide, multicolore, antidérapante et facile à nettoyer.','Locaux où l’hygiène compte','flk'],
-['Autolissant','Une surface lisse teintée dans la masse, qui masque les inégalités. En époxy pour la dureté, en polyuréthane pour la souplesse et la tenue aux UV.','2 à 5 mm d’épaisseur','auto'],
-['Époxy uni','Plus granuleux que l’autolissant, avec une adhérence réglable et la même résistance aux chocs. Teinte RAL ou NCS au choix.','2 à 4 mm, trafic léger à lourd','uni'],
-['Antistatique','Une couche conductrice et des tresses métalliques reliées à la terre évitent l’accumulation d’électricité statique.','Protection des équipements','esd'],
-['Filmogène','Un vernis en pellicule continue, posé en finition sur la résine. Lisse, coloré et sans poussière.','Finition anti-poussière','film']];
-$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><img src="img/sol-${l[3]}.jpg" alt="Sol ${l[0].toLowerCase()}, vu de près"><canvas aria-hidden="true"></canvas><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b>${l[3]==='auto'?`<div class="ral" role="group" aria-label="Essayer une teinte">${RAL.map((r,k)=>`<button style="background:${r[0]}" aria-label="${r[1]}" aria-pressed="false" data-c="${r[0]}"></button>`).join('')}</div>`:''}</div></article>`).join('');
+const LAY=[['Quartz coloré','Des sables de quartz de plusieurs teintes, mélangés pour créer la couleur. Le toucher est rugueux et antidérapant.','Sols industriels décoratifs','quartz','sable-de-quartz-colore'],
+['Flakes','Une résine époxy parsemée de flocons de vinyle : solide, multicolore, antidérapante et facile à nettoyer.','Locaux où l’hygiène compte','flk','flakes'],
+['Autolissant','Une surface lisse teintée dans la masse, qui masque les inégalités. En époxy pour la dureté, en polyuréthane pour la souplesse et la tenue aux UV.','2 à 5 mm d’épaisseur','auto','epoxy-auto-lissant-ou-pu'],
+['Époxy uni','Plus granuleux que l’autolissant, avec une adhérence réglable et la même résistance aux chocs. Teinte RAL ou NCS au choix.','2 à 4 mm, trafic léger à lourd','uni','revetement-epoxy-uni-ral-ncs-a-choix'],
+['Antistatique','Une couche conductrice et des tresses métalliques reliées à la terre évitent l’accumulation d’électricité statique.','Protection des équipements','esd','revetements-de-sol-antistatique'],
+['Filmogène','Un vernis en pellicule continue, posé sur le béton. Lisse, coloré et sans poussière.','Finition anti-poussière','film','revetements-filmogenes-en-resine']];
+$('#lays').innerHTML=LAY.map((l,i)=>`<article class="lay" style="--i:${i}"><img src="img/sol-${l[3]}.jpg" alt="Sol ${l[0].toLowerCase()}, vu de près"><canvas aria-hidden="true"></canvas><div class="tx"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b>${l[3]==='auto'?`<div class="ral" role="group" aria-label="Essayer une teinte">${RAL.map((r,k)=>`<button style="background:${r[0]}" aria-label="${r[1]}" aria-pressed="false" data-c="${r[0]}"></button>`).join('')}</div>`:''}<a class="btn voir" href="revetements/${l[4]}/index.html" aria-label="Voir la fiche ${l[0]}">Voir la fiche</a></div></article>`).join('');
 let autoC=RAL[3][0];
 // teinte choisie + reflets de la vraie photo
 const paint=c=>{const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),im=$('img',c.parentNode),k=Math.max(w,h);x.fillStyle=autoC;x.fillRect(0,0,w,h);if(im.naturalWidth){x.globalCompositeOperation='screen';x.globalAlpha=.75;x.drawImage(im,(w-k)/2,(h-k)/2,k,k)}};
+const fiche=l=>`revetements/${l[4]}/index.html`;
 const lays=$$('.lay'),paintAll=()=>lays[2].classList.contains('peint')&&paint($('canvas',lays[2]));
 $$('.ral button').forEach(b=>b.onclick=()=>{autoC=b.dataset.c;$$('.ral button').forEach(q=>q.setAttribute('aria-pressed',q===b));lays[2].classList.add('peint');paint($('canvas',lays[2]))});
 
-/* ---------- Liste des sols : clic = voir le sol, survol = petite photo ---------- */
-const noms=$('#noms');noms.innerHTML=LAY.map((l,i)=>`<li><button type="button" data-i="${i}"><img src="img/mini-${l[3]}.jpg" alt="">${l[0]}</button></li>`).join('');
-const nb=$$('button',noms),mini=$('#mini');let ncur=-1;
+/* ---------- Liste des sols : clic = fiche du revêtement, survol = petite photo ---------- */
+const noms=$('#noms');noms.innerHTML=LAY.map((l,i)=>`<li><a href="${fiche(l)}"><img src="img/mini-${l[3]}.jpg" alt="">${l[0]}</a></li>`).join('');
+const nb=$$('a',noms),mini=$('#mini');let ncur=-1;
 const nset=i=>{if(i===ncur)return;ncur=i;nb.forEach((b,k)=>b.setAttribute('aria-current',k===i));if(noms.scrollWidth>noms.clientWidth)noms.scrollTo({left:nb[i].parentNode.offsetLeft-noms.clientWidth/2+nb[i].offsetWidth/2,behavior:calm?'auto':'smooth'})};nset(0);
 const nscroll=()=>{let k=0;lays.forEach((l,i)=>{if(l.getBoundingClientRect().top<innerHeight*.5)k=i});nset(k)};addEventListener('scroll',nscroll,{passive:true});
-nb.forEach((b,i)=>{b.onclick=()=>{mini.style.visibility='hidden';const c=getComputedStyle(lays[i]),y=$('#lays').getBoundingClientRect().top+scrollY+i*(lays[i].offsetHeight+parseFloat(c.marginTop))+parseFloat(c.marginTop)-parseFloat(c.top);scrollTo({top:y+2,behavior:calm?'auto':'smooth'})};
+nb.forEach((b,i)=>{
  if(!matchMedia('(hover:hover)').matches)return;
  const show=(x,y)=>{if(innerWidth<=900)return;$('img',mini).src=`img/mini-${LAY[i][3]}.jpg`;mini.style.visibility='visible';if(calm)mini.style.transform=`translate(${x}px,${y}px)`;else{gsap.set(mini,{x,y});gsap.fromTo(mini,{clipPath:'inset(100% 0 0 0 round 12px)',rotation:-8},{clipPath:'inset(0% 0 0 0 round 12px)',rotation:0,duration:.4,ease:'power3.out',overwrite:'auto'})}},hide=()=>mini.style.visibility='hidden';
  b.onpointerenter=e=>show(e.clientX,e.clientY);b.onpointermove=e=>calm?mini.style.transform=`translate(${e.clientX}px,${e.clientY}px)`:gsap.to(mini,{x:e.clientX,y:e.clientY,duration:.35,ease:'power3.out'});b.onpointerleave=hide;
