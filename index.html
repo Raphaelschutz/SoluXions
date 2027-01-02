@@ -95,11 +95,9 @@ h1{font-size:clamp(56px,min(15vw,27vh),270px);line-height:.88}
 @media(max-width:900px){.sols{display:block}#noms{display:flex;gap:8px;overflow-x:auto;top:88px;z-index:5;margin:0 calc(-1*var(--pad));padding:8px var(--pad);background:var(--o);scrollbar-width:none}#noms::-webkit-scrollbar{display:none}#noms li{flex:none}
 #noms a{width:auto;min-height:48px;gap:9px;padding:0 16px 0 6px;border:2px solid #000;border-radius:99px;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:background .3s,color .3s}#noms a::before{display:none}#noms img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover}#noms [aria-current=true]{background:#000;color:#fff}
 .lay{top:calc(158px + var(--i)*7px);height:calc(100svh - 226px);min-height:min(400px,calc(100vh - 170px))}}
-.lay canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.lay.peint canvas{opacity:1}.lay.peint{box-shadow:0 0 0 3px #000}
 .lay .tx{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(500px,calc(100% - 24px));background:#000;border-radius:16px;padding:clamp(20px,2.4vw,34px)}
 .lay h3{font-size:clamp(34px,4.6vw,72px)}.lay p{margin-top:14px}.lay b{display:block;margin-top:14px;color:var(--o)}
-.ral{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ral button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer}.ral button[aria-pressed=true]{outline:3px solid var(--o);outline-offset:3px}
-#noms a{text-decoration:none}.lay .voir{margin-top:20px}.lay .voir::after{content:"";position:absolute;inset:-150vmax}.lay .ral{position:relative;z-index:2}
+#noms a{text-decoration:none}.lay .voir{margin-top:20px}.lay .voir::after{content:"";position:absolute;inset:-150vmax}
 </style>
 <section id="revetements" data-nav="lt" data-o="1"><div class="in"><h2>Six finitions, une surface sans joint</h2><p>Ce sont des systèmes types. Ils s’adaptent au sol existant et au résultat souhaité.</p><div class="sols"><ul id="noms"></ul><div id="lays"></div></div></div></section>
 <div id="mini" aria-hidden="true"><img alt=""></div>

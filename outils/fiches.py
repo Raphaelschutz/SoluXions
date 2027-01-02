@@ -36,7 +36,6 @@ dict(s='revetements-filmogenes-en-resine',n='Filmogène',k='film',p='rouler',
  a=[('Anti-poussière',''),('Rapide à appliquer',''),('Pratique','Les couleurs délimitent les espaces de travail.'),('Sans fermer les locaux','L’application est possible même s’ils sont occupés.')],
  u=['Parkings','Entrepôts','Espaces logistiques','Chaînes de montage','Locaux techniques','Allées piétonnes'],
  c=[('beton','Préparation du support par ponçages répétés',''),('impreg','Première imprégnation',''),('impreg','Deuxième imprégnation',O),('impreg','Troisième imprégnation',O)])]
-SABLES=[('Blanc','#ece9e1',1),('Noir','#26262a',1),('Bleu','#3c62a8',0),('Vert','#5f8f63',0),('Jaune','#d9b152',0),('Rouge oxyde','#8e3b30',0),('Rouge brique','#b9593c',0)]
 H='../../index.html'
 for f in F:
     av=''.join(f'<li><b>{a}</b>{b}</li>' for a,b in f.get('a',[]))
@@ -44,7 +43,6 @@ for f in F:
     ou=''.join(f'<li>{u[0]}<p>{u[1]}</p></li>' if lo else f'<li>{u}</li>' for u in f['u'])
     et=''.join(f'<li data-c="{c}"><span>{t}{f"<small>{o[0].upper()+o[1:]}</small>" if o else ""}</span></li>' for c,t,o in f['c'])
     au=''.join(f'<li><a href="../{g["s"]}/index.html"><img src="../../img/mini-{g["k"]}.jpg" alt="" loading="lazy">{g["n"]}</a></li>' for g in F if g is not f)
-    me='' if f['k']!='quartz' else '<section id="melange"><div class="duo"><h2>Composez votre mélange</h2><div class="txt"><p>Choisissez un ou plusieurs sables. Les teintes à l’écran sont indicatives.</p></div></div><canvas id="sable" role="img" aria-label="Aperçu du mélange de sables choisi" style="margin-top:36px"></canvas><div class="tei" role="group" aria-label="Sables de quartz">'+''.join(f'<button type="button" data-c="{c}" aria-pressed="{"true" if o else "false"}"><i style="background:{c}"></i>{n}</button>' for n,c,o in SABLES)+'</div></section>'
     ep=f'<p class="ep"><span>Épaisseur</span>{f["e"]}</p>' if 'e' in f else ''
     html=f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>{f["n"]} : sol en résine | Sols SoluXions SA</title>
@@ -56,7 +54,6 @@ for f in F:
 <main>
 <section id="pose"><h1>{f["n"]}</h1><p>{f["l"]}</p><div id="sol"><img src="../../img/sol-{f["k"]}.jpg" alt="Sol {f["n"].lower()}, vu de près"></div><bon-homme pose="{f["p"]}" manuel aria-hidden="true"></bon-homme></section>
 <section id="def"><div class="duo"><div><h2>Définition</h2>{ep}</div><div class="txt">{"".join(f"<p>{p}</p>" for p in f["d"])}{f'<ul class="av">{av}</ul>' if av else ""}</div></div></section>
-{me}
 <section id="ou" class="noir"><h2>Où l’utiliser</h2><ul class="ou{" long" if lo else ""}">{ou}</ul></section>
 <section id="couches"><div class="duo"><svg id="pile" role="img" aria-label="Dessin des couches du système, du support à la finition"></svg><div><h2>Les couches, de bas en haut</h2><ol class="etapes">{et}</ol></div></div></section>
 <section id="suite"><h2>Les autres revêtements</h2><ul>{au}</ul><div class="r"><a class="btn" href="{H}#devis">Demander un devis</a><a class="btn v" href="{H}#revetements">Retour aux revêtements</a></div></section>
